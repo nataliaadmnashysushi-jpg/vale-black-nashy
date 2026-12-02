@@ -414,3 +414,6 @@ body.xmas .redhero{padding-bottom:130px}
 .lux-card .back .back-satin .bowlux{width:84px}
 .lux-card .back{padding-right:74px}
 .lux-card .back .lux-foot span{max-width:150px;line-height:1.4}
+/* verso: fita sem sombra cinza (no fundo claro a sombra aparecia como mancha) */
+.lux-card .back .back-satin{box-shadow:inset 1px 0 0 #8a641f40,inset -1px 0 0 #8a641f40}
+.lux-card .back .back-satin .bowlux{filter:none}
