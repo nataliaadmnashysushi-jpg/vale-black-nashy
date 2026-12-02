@@ -36,6 +36,7 @@
       <span class="kicker">Cartão Presente Nashy</span>
       <h1>O presente de Natal que <em>vira encontro à mesa.</em></h1>
       <p class="lead">Neste Natal, dê a quem você ama uma noite à mesa no Nashy.</p>
+      <p class="gift50"><span aria-hidden="true">🎁</span><span>Em cada cartão, <b>R$ 50 a mais por nossa conta</b></span></p>
     </section>
   </header>
 
@@ -60,8 +61,14 @@
   </div>
 
   <section class="deal">
-    <div class="pay"><span class="muted">Você paga</span><b class="num" id="payVal">R$ 200</b></div>
-    <div class="sum1"><span>Cartão Presente de</span><b class="num">R$ 250</b><small>para usar em tudo da comanda: rodízio, drinks, sobremesas e taxa de serviço</small></div>
+    <div class="eq" aria-label="Você paga R$ 200, o Nashy dá R$ 50 de presente, e o cartão vem com R$ 250">
+      <div class="eqb"><small>Você paga</small><b class="num" id="payVal">R$ 200</b></div>
+      <span class="op" aria-hidden="true">+</span>
+      <div class="eqb gift"><small>O Nashy dá</small><b class="num">R$ 50</b><em>de presente</em></div>
+      <span class="op" aria-hidden="true">=</span>
+      <div class="eqb total"><small>No cartão</small><b class="num">R$ 250</b></div>
+    </div>
+    <p class="eqnote">Os R$ 50 já vêm somados no cartão. Quem ganha usa os R$ 250 de uma vez ou em várias visitas, em tudo da comanda: rodízio, drinks, sobremesas e taxa de serviço.</p>
   </section>
 
   <div class="lot" id="lotCard"><span>⏳</span><span id="lotNote">Vendas até 25/12.</span></div>
@@ -92,16 +99,6 @@
     </figure>
   </section>
 
-  <section class="stack">
-    <h2 class="sec">Para usar em tudo da comanda</h2>
-    <div class="polas varal">
-      <div class="fio" aria-hidden="true"><svg viewBox="0 0 100 50" preserveAspectRatio="none"><path d="M0 6 Q50 70 100 6" fill="none" stroke="#7a5a1e" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg><i class="lamp r" style="left:4%;top:11px;animation-delay:0.00s"></i><i class="lamp g" style="left:13%;top:20px;animation-delay:0.37s"></i><i class="lamp r" style="left:37%;top:36px;animation-delay:1.11s"></i><i class="lamp g" style="left:50%;top:38px;animation-delay:1.48s"></i><i class="lamp w" style="left:63%;top:36px;animation-delay:0.25s"></i><i class="lamp g" style="left:87%;top:20px;animation-delay:0.99s"></i><i class="lamp w" style="left:96%;top:11px;animation-delay:1.36s"></i></div>
-      <figure class="pola l"><span class="pin" aria-hidden="true"></span><img src="assets/img/natal-drink.jpg" alt="Drink verde com hortelã" loading="lazy"><i class="spark" style="left:52%;top:30%" aria-hidden="true"></i><figcaption>Drinks</figcaption></figure>
-      <span class="ou">e</span>
-      <figure class="pola r"><span class="pin" aria-hidden="true"></span><img src="assets/img/natal-sobremesa.jpg" alt="Petit gâteau com sorvete e frutas" loading="lazy"><i class="spark" style="left:72%;top:28%;animation-delay:1.3s" aria-hidden="true"></i><figcaption>Sobremesas</figcaption></figure>
-    </div>
-    <p class="muted small" style="text-align:center;margin-top:16px">O saldo vale para tudo do cardápio: rodízio, drinks, sobremesas e a taxa de serviço.</p>
-  </section>
 
   <section>
     <h2 class="sec" style="margin-bottom:8px">Regras</h2>
