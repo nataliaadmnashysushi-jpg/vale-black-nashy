@@ -417,3 +417,40 @@ body.xmas .redhero{padding-bottom:130px}
 /* verso: fita sem sombra cinza (no fundo claro a sombra aparecia como mancha) */
 .lux-card .back .back-satin{box-shadow:inset 1px 0 0 #8a641f40,inset -1px 0 0 #8a641f40}
 .lux-card .back .back-satin .bowlux{filter:none}
+/* ---------- cortesia: varal de luzinhas, escolha com toque, "ou" dourado ---------- */
+body.xmas .pick-hint{text-align:center;margin:-6px 0 4px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#b08a3e}
+body.xmas .polas.varal{padding-top:44px}
+.varal .fio{position:absolute;left:-14px;right:-14px;top:0;height:50px;pointer-events:none;z-index:3}
+.varal .fio svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.varal .lamp{position:absolute;width:9px;height:13px;margin:-1px 0 0 -4.5px;border-radius:50% 50% 50% 50%/40% 40% 60% 60%;
+  animation:lamp 1.6s ease-in-out infinite alternate}
+.varal .lamp::before{content:"";position:absolute;left:2px;top:-3px;width:5px;height:4px;border-radius:1px;background:#8a6a2a}
+.varal .lamp.r{background:#e3263b;--gl:#ff3b52}.varal .lamp.g{background:#f3c96b;--gl:#ffd977}.varal .lamp.w{background:#fff4d6;--gl:#fff1c4}
+@keyframes lamp{from{box-shadow:0 0 2px 0 var(--gl);opacity:.55}to{box-shadow:0 0 10px 3px var(--gl);opacity:1}}
+body.xmas .varal .pola{position:relative;cursor:pointer;transform-origin:50% -10px;transition:opacity .35s,filter .35s,box-shadow .35s,scale .35s;
+  -webkit-tap-highlight-color:transparent;outline:none}
+body.xmas .varal .pola.l{animation:swingL 4.5s ease-in-out infinite}
+body.xmas .varal .pola.r{margin-top:0;animation:swingR 5s ease-in-out infinite}
+@keyframes swingL{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(-1.5deg)}}
+@keyframes swingR{0%,100%{transform:rotate(3.5deg)}50%{transform:rotate(1deg)}}
+.varal .pin{position:absolute;left:50%;top:-16px;width:12px;height:30px;margin-left:-6px;border-radius:3px;z-index:4;
+  background:linear-gradient(90deg,#9b7630,#f6e2a8 45%,#c89b45);box-shadow:0 2px 3px #0003}
+.varal .pin::after{content:"";position:absolute;left:2px;right:2px;top:13px;height:3px;border-radius:2px;background:#8a6a2a88}
+.varal .spark{position:absolute;width:16px;height:16px;margin:-8px;pointer-events:none;opacity:0;
+  background:radial-gradient(circle,#fff 0 1.5px,transparent 2.5px),conic-gradient(from 45deg,transparent 0 22%,#fff 25%,transparent 28% 47%,#fff 50%,transparent 53% 72%,#fff 75%,transparent 78% 97%,#fff 100%);
+  -webkit-mask:radial-gradient(circle,#000 30%,transparent 70%);mask:radial-gradient(circle,#000 30%,transparent 70%);
+  animation:spark 3.4s ease-in-out infinite}
+@keyframes spark{0%,62%,100%{opacity:0;transform:scale(.3) rotate(0)}74%{opacity:1;transform:scale(1.1) rotate(45deg)}86%{opacity:0;transform:scale(.4) rotate(90deg)}}
+body.xmas .varal .pola.picked{box-shadow:0 0 0 3px #e2bd62,0 0 26px 4px #f3c96b99,0 18px 30px -16px #2b1a1499;scale:1.05;z-index:5}
+body.xmas .varal.has-pick .pola:not(.picked){opacity:.45;filter:grayscale(.5);scale:.95}
+body.xmas .varal .pola.picked figcaption{color:var(--red)}
+body.xmas .polas.varal .ou{top:56%;background:var(--red);box-shadow:0 0 0 3px #fffaf3,0 0 0 5px #d9b25a,0 0 18px 4px #f3c96b88;animation:ouglow 2.6s ease-in-out infinite}
+@keyframes ouglow{50%{box-shadow:0 0 0 3px #fffaf3,0 0 0 5px #f3d98c,0 0 26px 8px #f3c96bbb}}
+body.xmas .varal.has-pick .ou{opacity:.6}
+body.xmas .pick-msg{min-height:44px;text-align:center;margin:14px 0 0;font-size:15px;line-height:1.45;color:var(--fg)}
+body.xmas .pick-msg b{color:var(--red);font-weight:600}
+@media (prefers-reduced-motion:reduce){.varal .lamp,.varal .spark,body.xmas .varal .pola,body.xmas .polas.varal .ou{animation:none!important}.varal .lamp{opacity:1}}
+body.xmas .pick-msg{min-height:0;margin:0}
+body.xmas .pick-msg:not(:empty){margin-top:16px}
+body.xmas .polas.varal .ou{z-index:6}
+body.xmas .varal + .pick-msg:empty + p{margin-top:8px}
