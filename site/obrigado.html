@@ -57,7 +57,7 @@ function renderPaid(o){
     <ul class="list small">
       <li><span>Guarde o link: é nele que fica o QR code e o saldo, que atualiza a cada uso.</span></li>
       <li><span>Vai presentear? Envie o link só para quem vai receber. Quem apresentar o código no caixa usa o saldo.</span></li>
-      <li><span>Cada cartão tem R$ 250 para usar em tudo da comanda: rodízio, drinks, sobremesas e a taxa de serviço. Se sobrar, o saldo fica guardado.</span></li>
+      <li><span>Cada cartão tem R$ 250 para usar de uma vez, numa única conta, em tudo da comanda: rodízio, drinks, sobremesas e a taxa de serviço. Se a conta der menos, a diferença não fica guardada.</span></li>
     </ul>`;
   $("#cp").onclick = () => copyText(waText, "Links copiados.");
   try { localStorage.removeItem("nashy_pedido"); } catch {}
