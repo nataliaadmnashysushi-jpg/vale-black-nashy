@@ -94,11 +94,14 @@
 
   <section class="stack">
     <h2 class="sec">E, por nossa conta, escolha 1</h2>
-    <div class="polas">
-      <figure class="pola l"><img src="assets/img/natal-drink.jpg" alt="Drink verde com hortelã" loading="lazy"><figcaption>1 drink</figcaption></figure>
+    <p class="pick-hint">Toque na sua preferida</p>
+    <div class="polas varal">
+      <div class="fio" aria-hidden="true"><svg viewBox="0 0 100 50" preserveAspectRatio="none"><path d="M0 6 Q50 70 100 6" fill="none" stroke="#7a5a1e" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg><i class="lamp r" style="left:4%;top:11px;animation-delay:0.00s"></i><i class="lamp g" style="left:13%;top:20px;animation-delay:0.37s"></i><i class="lamp r" style="left:37%;top:36px;animation-delay:1.11s"></i><i class="lamp g" style="left:50%;top:38px;animation-delay:1.48s"></i><i class="lamp w" style="left:63%;top:36px;animation-delay:0.25s"></i><i class="lamp g" style="left:87%;top:20px;animation-delay:0.99s"></i><i class="lamp w" style="left:96%;top:11px;animation-delay:1.36s"></i></div>
+      <figure class="pola l" role="button" tabindex="0" aria-pressed="false" data-item="drink"><span class="pin" aria-hidden="true"></span><img src="assets/img/natal-drink.jpg" alt="Drink verde com hortelã" loading="lazy"><i class="spark" style="left:52%;top:30%" aria-hidden="true"></i><figcaption>1 drink</figcaption></figure>
       <span class="ou">ou</span>
-      <figure class="pola r"><img src="assets/img/natal-sobremesa.jpg" alt="Petit gâteau com sorvete e frutas" loading="lazy"><figcaption>1 sobremesa</figcaption></figure>
+      <figure class="pola r" role="button" tabindex="0" aria-pressed="false" data-item="sobremesa"><span class="pin" aria-hidden="true"></span><img src="assets/img/natal-sobremesa.jpg" alt="Petit gâteau com sorvete e frutas" loading="lazy"><i class="spark" style="left:72%;top:28%;animation-delay:1.3s" aria-hidden="true"></i><figcaption>1 sobremesa</figcaption></figure>
     </div>
+    <p class="pick-msg" aria-live="polite"></p>
     <p class="muted small" style="text-align:center">Qualquer drink ou sobremesa do cardápio, na mesma conta em que o vale for usado. A cortesia não vale junto com o bônus de R$ 50, que é para outra visita.</p>
   </section>
 
@@ -234,6 +237,14 @@ setQty(1); loadStatus();
   c.addEventListener("click", flip);
   c.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); flip(); } });
 })();
+</script>
+<script>
+(function(){var w=document.querySelector(".polas.varal");if(!w)return;var m=document.querySelector(".pick-msg");
+function pick(f){var on=f.classList.contains("picked");w.querySelectorAll(".pola").forEach(function(x){x.classList.remove("picked");x.setAttribute("aria-pressed","false")});
+if(on){w.classList.remove("has-pick");m.textContent="";return}
+f.classList.add("picked");f.setAttribute("aria-pressed","true");w.classList.add("has-pick");
+m.innerHTML="Ótima escolha! No dia, é só pedir "+(f.dataset.item=="drink"?"o seu drink":"a sua sobremesa")+".<br><b>Lembrando: é 1 drink ou 1 sobremesa, não os dois.</b>"}
+w.querySelectorAll(".pola").forEach(function(f){f.addEventListener("click",function(){pick(f)});f.addEventListener("keydown",function(e){if(e.key=="Enter"||e.key==" "){e.preventDefault();pick(f)}})})})();
 </script>
 </body>
 </html>
