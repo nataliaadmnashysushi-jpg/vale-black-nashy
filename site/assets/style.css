@@ -499,3 +499,13 @@ body.xmas .varal .pola{cursor:default}
 .deal p.pay{display:flex;justify-content:space-between;align-items:baseline;margin:0;padding-top:12px;border-top:1px dashed var(--line)}
 p.gift50{width:fit-content;max-width:100%;color:#7d0819!important;font-style:normal;font-family:Poppins,system-ui,sans-serif;line-height:1.35}
 p.gift50 b{color:#b80f28!important}
+/* Cartão: logo longe do pontilhado e textos agrupados no centro */
+.lux-scene .lux-card .front{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:34px 30px}
+.lux-scene .lux-card .front .lux-label{letter-spacing:.2em}
+.lux-scene .lux-card .front .lux-value{position:relative;left:auto;bottom:auto;margin-top:18px}
+.luxwrap .lux-card .front{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:30px 30px}
+.luxwrap .lux-card .front .lux-label{letter-spacing:.2em}
+.luxwrap .lux-card .front .lux-value{position:relative;left:auto;bottom:auto;margin-top:8px}
+.luxwrap .lux-card .logo-foil{width:112px}
+.luxwrap .lux-card .lux-value .foil-text{font-size:30px}
+.luxwrap .lux-card .front{padding:34px 30px 30px}
