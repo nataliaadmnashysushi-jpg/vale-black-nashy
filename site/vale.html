@@ -97,14 +97,14 @@ const titleCase = s => String(s||"").toLowerCase().replace(/(^|\s)(\S)/g,(m,a,b)
           <div class="tag">${natal ? "Cartão Presente<br>Natal Nashy" : "Vale exclusivo<br>Black November"}<i></i></div>
         </div>
         <div class="who">
-          <div class="lbl">Titular do vale</div>
+          <div class="lbl">${natal ? "Presente de" : "Titular do vale"}</div>
           <div class="name">${esc(titleCase(v.nome))}</div><i></i>
         </div>
       </div>
       <div class="body">
         ${cancelled ? `<span class="pill red" style="align-self:flex-start">${vencido ? "Vale vencido em " + brDate(v.expires_on) : "Vale cancelado"}</span>` : `
         ${semSaldo && v.bonus_usado ? `<p class="msg">Este vale já foi todo usado. Obrigado por aproveitar o ${natal ? "Cartão Presente de Natal" : "Black November"} do Nashy!</p>`
-          : natal ? '<p class="msg">Feliz Natal! Este é o seu <b>Cartão Presente do Nashy</b>: rodízio, drinks e sobremesas por nossa conta. É só escolher o dia e vir aproveitar.</p>'
+          : natal ? `<p class="msg">Feliz Natal! Você ganhou de presente <b>R$ 200 para aproveitar no Nashy</b>, em rodízio, drinks e sobremesas. E, por nossa conta, ainda vem <b>1 drink ou 1 sobremesa</b> de cortesia. É só escolher o dia e vir.</p>`
           : '<p class="msg">Parabéns! Você garantiu o <b>vale exclusivo Black November do Nashy</b>. Agora é só escolher o dia e vir aproveitar.</p>'}
         ${libera ? `<p class="note" style="color:var(--fg)">Pago no cartão de crédito: libera para uso no restaurante em <b>${libera}</b>.</p>` : ""}`}
         <div>
