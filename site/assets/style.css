@@ -305,3 +305,43 @@ body.xmas .deal .sum2 div+div{background:#fff8ec;border-color:#ecd7a8;color:#7a5
 body.xmas .feature figcaption{background:linear-gradient(180deg,transparent,rgba(120,8,24,.88) 58%)}
 body.xmas .feature figcaption span{color:#ffe9b8}
 body.xmas .lot{background:#fff8ec;border-color:#ecd7a8;color:#7a5512}
+
+/* ---------- v3: topo vermelho tipo papel de presente, cartão marfim, enfeites dourados ---------- */
+body.xmas{--bg:#fffcf7}
+body.xmas .xhero::before{display:none}
+body.xmas .redhero{position:relative;margin:-28px calc(50% - 50vw) 0;padding:28px max(16px,calc(50vw - 230px)) 120px;color:#fff;overflow:hidden;
+  background:
+   radial-gradient(1.3px 1.3px at 12% 18%,#ffffff66 50%,transparent 51%) 0 0/90px 90px,
+   radial-gradient(1px 1px at 60% 70%,#ffe9b866 50%,transparent 51%) 0 0/70px 70px,
+   radial-gradient(130% 80% at 30% 0%,#d61f37 0%,#b80f28 50%,#8e0a1e 100%)}
+body.xmas .redhero .ornaments{position:absolute;top:0;right:max(8px,calc(50vw - 240px));width:150px;opacity:.95}
+body.xmas .redhero .topbar{position:relative}
+body.xmas .redhero .topbar span{color:#ffe9b8}
+body.xmas .redhero .xhero{margin-top:26px;max-width:300px}
+body.xmas .redhero .xhero .kicker{color:#ffe9b8}
+body.xmas .redhero .xhero h1{color:#fff;font-size:38px}
+body.xmas .redhero .xhero h1 em{color:#ffe9b8}
+body.xmas .redhero .xhero p{color:#fff3ee;max-width:420px}
+body.xmas .redhero .xhero{max-width:none}
+body.xmas .redhero .xhero h1{max-width:300px}
+body.xmas .giftwrap{position:relative;margin-top:-104px}
+.giftcard.ivory{background:linear-gradient(160deg,#fffdf8 0%,#f7efe3 100%);color:#2b1a14;box-shadow:0 26px 50px -22px #5a0a1688;border:1px solid #efe2cf;transform:rotate(-2deg)}
+.giftcard.ivory::before{border-color:#d9b45f88}
+.giftcard.ivory::after{display:none}
+.giftcard.ivory .rib-v{background:linear-gradient(90deg,#a90f27,#d61f37 50%,#a90f27);box-shadow:none}
+.giftcard.ivory .rib-h{background:linear-gradient(180deg,#a90f27,#d61f37 50%,#a90f27);box-shadow:none}
+.giftcard.ivory .bow path:nth-child(1),.giftcard.ivory .bow path:nth-child(2){fill:#c3132f;stroke:#8d0c22}
+.giftcard.ivory .bow path:nth-child(3){fill:#a90f27}
+.giftcard.ivory .bow circle{fill:#d9b45f}
+.giftcard.ivory .gc-logo{width:104px}
+.giftcard.ivory .gc-label{color:#a8822f}
+.giftcard.ivory .gc-value{color:#b80f28}
+.giftcard.ivory .gc-value small{color:#7a5a2a}
+body.xmas .tag{position:absolute;right:6px;bottom:-26px;transform:rotate(5deg);background:#fff;border:1px solid #ecd7a8;border-radius:6px 14px 14px 6px;
+  padding:8px 14px 8px 30px;box-shadow:0 10px 20px -12px #2b1a1499;display:flex;align-items:center;gap:6px;font-size:13px;color:#7a5512}
+body.xmas .tag::before{content:"";position:absolute;left:10px;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;border:1.5px solid #d9b45f;background:#fffcf7}
+body.xmas .tag .sprig{width:20px;height:20px}
+body.xmas .tag b{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-size:15px;color:#b80f28}
+body.xmas .deal{margin-top:24px}
+body.xmas h2.sec::before{content:"✦";color:#d9b45f;font-size:16px;margin-right:8px;vertical-align:middle}
+body.xmas .redhero .topbar span{display:none}
