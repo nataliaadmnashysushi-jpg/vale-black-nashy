@@ -149,8 +149,8 @@ async function loadStatus(){
     const h = Number(status.card_hold_hours) || 0;
     document.querySelectorAll(".holdtxt").forEach(el => el.textContent = h > 0
       ? `No cartão de crédito, ele libera para uso no restaurante ${h} horas depois da compra.` : "No cartão de crédito também.");
-    if (status.open) $("#lotNote").textContent = `Vendas até ${brDate(status.end)}. Lote de hoje limitado.`;
     $("#payVal").textContent = "R$ " + value.toFixed(0);
+    if (status.open) $("#lotNote").textContent = `Vendas até ${brDate(status.end)}. Lote de hoje limitado.`;
     else { $("#lotNote").textContent = closedMsg(); document.querySelectorAll('[data-go="cadastro"]').forEach(b => b.textContent = status.after ? "Vendas encerradas" : (status.before ? "Vendas abrem em breve" : "Lote de hoje esgotado")); }
   } catch(e) {}
 }
