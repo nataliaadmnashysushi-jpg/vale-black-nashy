@@ -279,3 +279,29 @@ body.xmas .holly{width:26px;height:26px;margin-left:6px;vertical-align:middle}
 .giftcard .rib-h{top:40%}
 .giftcard .bow{top:calc(40% - 22px)}
 .giftcard .gc-value small{max-width:210px}
+
+/* ---------- Linha "Coca-Cola": vermelho + branco, brilho dourado ---------- */
+body.xmas{--bg:#fffdfa; --surface2:#fbf3ec; --line:#f0e4da;
+  background-color:var(--bg);
+  background-image:radial-gradient(circle at 1px 1px,#f1e3d6 1px,transparent 0);}
+body.xmas .xhero{position:relative}
+body.xmas .xhero::before{content:"";position:absolute;inset:-30px -16px auto;height:220px;pointer-events:none;opacity:.8;
+  background-image:
+   radial-gradient(2px 2px at 8% 20%,#d9b45f 50%,transparent 51%),radial-gradient(1.6px 1.6px at 22% 70%,#e3c47c 50%,transparent 51%),
+   radial-gradient(2.2px 2.2px at 47% 12%,#d9b45f 50%,transparent 51%),radial-gradient(1.4px 1.4px at 64% 60%,#e3c47c 50%,transparent 51%),
+   radial-gradient(2px 2px at 83% 24%,#d9b45f 50%,transparent 51%),radial-gradient(1.5px 1.5px at 94% 72%,#e3c47c 50%,transparent 51%)}
+.giftcard{background:radial-gradient(120% 90% at 20% 10%,#e2283f 0%,#b80f28 45%,#8e0a1e 100%);box-shadow:0 24px 44px -20px #b80f2899}
+.giftcard::before{border-color:#ffffff55}
+.giftcard .rib-v{background:linear-gradient(90deg,#e9e3da,#ffffff 50%,#e9e3da);box-shadow:0 0 0 1px #d9b45f66}
+.giftcard .rib-h{background:linear-gradient(180deg,#e9e3da,#ffffff 50%,#e9e3da);box-shadow:0 0 0 1px #d9b45f66}
+.giftcard .bow path:nth-child(1),.giftcard .bow path:nth-child(2){fill:#ffffff;stroke:#d9b45f}
+.giftcard .bow path:nth-child(3){fill:#f2ede6}
+.giftcard .bow circle{fill:#d9b45f}
+.giftcard .gc-label,.giftcard .gc-value small{color:#ffe9b8}
+.giftcard::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background-image:radial-gradient(1.5px 1.5px at 15% 80%,#fff 50%,transparent 51%),radial-gradient(1.2px 1.2px at 40% 30%,#fff 50%,transparent 51%),
+  radial-gradient(1.8px 1.8px at 60% 85%,#ffe9b8 50%,transparent 51%),radial-gradient(1.2px 1.2px at 90% 15%,#fff 50%,transparent 51%)}
+body.xmas .deal .sum2 div+div{background:#fff8ec;border-color:#ecd7a8;color:#7a5512}
+body.xmas .feature figcaption{background:linear-gradient(180deg,transparent,rgba(120,8,24,.88) 58%)}
+body.xmas .feature figcaption span{color:#ffe9b8}
+body.xmas .lot{background:#fff8ec;border-color:#ecd7a8;color:#7a5512}
