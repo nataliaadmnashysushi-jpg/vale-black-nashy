@@ -256,3 +256,92 @@ body.xmas .pola img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;b
 body.xmas .pola figcaption{font-family:"Playfair Display",Georgia,serif;font-weight:700;font-size:18px;text-align:center;padding:10px 0 12px;color:var(--green)}
 body.xmas .polas .ou{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);z-index:2;width:46px;height:46px;border-radius:50%;
   background:var(--red);color:#fff;display:grid;place-items:center;font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:700;font-size:17px;box-shadow:0 6px 14px -4px #b3122e88}
+
+/* ---------- Natal nas cores da marca: vermelho protagonista, preto e branco ---------- */
+body.xmas{--green:#1c1414; --red:#c3132f; --gold:#c9a45c; --bg:#fbf7f1}
+body.xmas .topbar span{color:var(--red)}
+body.xmas .xhero h1{color:#1c1414}
+body.xmas h2.sec{color:var(--red)}
+.giftcard{background:linear-gradient(135deg,#231a1a 0%,#120d0d 65%,#0b0808 100%);box-shadow:0 22px 40px -18px #1c141499}
+.giftcard::before{border-color:#c9a45c66}
+.giftcard .gc-label{color:#e2c78a}
+.giftcard .gc-value small{color:#e2c78a}
+body.xmas .deal li em{color:var(--red)}
+body.xmas .deal .sum2 div{background:var(--red)}
+body.xmas .stepsx b.n{background:var(--red)}
+body.xmas .pola figcaption{color:#1c1414}
+body.xmas .feature figcaption{background:linear-gradient(180deg,transparent,rgba(20,12,12,.88) 55%)}
+body.xmas .feature figcaption span{color:#f3c9cf}
+body.xmas .lot{background:#fdf0f1;border-color:#f3c9cf;color:#8f0f24}
+/* toque natalino discreto: ramo de azevinho ao lado do logo */
+body.xmas .topbar{position:relative}
+body.xmas .holly{width:26px;height:26px;margin-left:6px;vertical-align:middle}
+.giftcard .rib-h{top:40%}
+.giftcard .bow{top:calc(40% - 22px)}
+.giftcard .gc-value small{max-width:210px}
+
+/* ---------- Linha "Coca-Cola": vermelho + branco, brilho dourado ---------- */
+body.xmas{--bg:#fffdfa; --surface2:#fbf3ec; --line:#f0e4da;
+  background-color:var(--bg);
+  background-image:radial-gradient(circle at 1px 1px,#f1e3d6 1px,transparent 0);}
+body.xmas .xhero{position:relative}
+body.xmas .xhero::before{content:"";position:absolute;inset:-30px -16px auto;height:220px;pointer-events:none;opacity:.8;
+  background-image:
+   radial-gradient(2px 2px at 8% 20%,#d9b45f 50%,transparent 51%),radial-gradient(1.6px 1.6px at 22% 70%,#e3c47c 50%,transparent 51%),
+   radial-gradient(2.2px 2.2px at 47% 12%,#d9b45f 50%,transparent 51%),radial-gradient(1.4px 1.4px at 64% 60%,#e3c47c 50%,transparent 51%),
+   radial-gradient(2px 2px at 83% 24%,#d9b45f 50%,transparent 51%),radial-gradient(1.5px 1.5px at 94% 72%,#e3c47c 50%,transparent 51%)}
+.giftcard{background:radial-gradient(120% 90% at 20% 10%,#e2283f 0%,#b80f28 45%,#8e0a1e 100%);box-shadow:0 24px 44px -20px #b80f2899}
+.giftcard::before{border-color:#ffffff55}
+.giftcard .rib-v{background:linear-gradient(90deg,#e9e3da,#ffffff 50%,#e9e3da);box-shadow:0 0 0 1px #d9b45f66}
+.giftcard .rib-h{background:linear-gradient(180deg,#e9e3da,#ffffff 50%,#e9e3da);box-shadow:0 0 0 1px #d9b45f66}
+.giftcard .bow path:nth-child(1),.giftcard .bow path:nth-child(2){fill:#ffffff;stroke:#d9b45f}
+.giftcard .bow path:nth-child(3){fill:#f2ede6}
+.giftcard .bow circle{fill:#d9b45f}
+.giftcard .gc-label,.giftcard .gc-value small{color:#ffe9b8}
+.giftcard::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background-image:radial-gradient(1.5px 1.5px at 15% 80%,#fff 50%,transparent 51%),radial-gradient(1.2px 1.2px at 40% 30%,#fff 50%,transparent 51%),
+  radial-gradient(1.8px 1.8px at 60% 85%,#ffe9b8 50%,transparent 51%),radial-gradient(1.2px 1.2px at 90% 15%,#fff 50%,transparent 51%)}
+body.xmas .deal .sum2 div+div{background:#fff8ec;border-color:#ecd7a8;color:#7a5512}
+body.xmas .feature figcaption{background:linear-gradient(180deg,transparent,rgba(120,8,24,.88) 58%)}
+body.xmas .feature figcaption span{color:#ffe9b8}
+body.xmas .lot{background:#fff8ec;border-color:#ecd7a8;color:#7a5512}
+
+/* ---------- v3: topo vermelho tipo papel de presente, cartão marfim, enfeites dourados ---------- */
+body.xmas{--bg:#fffcf7}
+body.xmas .xhero::before{display:none}
+body.xmas .redhero{position:relative;margin:-28px calc(50% - 50vw) 0;padding:28px max(16px,calc(50vw - 230px)) 120px;color:#fff;overflow:hidden;
+  background:
+   radial-gradient(1.3px 1.3px at 12% 18%,#ffffff66 50%,transparent 51%) 0 0/90px 90px,
+   radial-gradient(1px 1px at 60% 70%,#ffe9b866 50%,transparent 51%) 0 0/70px 70px,
+   radial-gradient(130% 80% at 30% 0%,#d61f37 0%,#b80f28 50%,#8e0a1e 100%)}
+body.xmas .redhero .ornaments{position:absolute;top:0;right:max(8px,calc(50vw - 240px));width:150px;opacity:.95}
+body.xmas .redhero .topbar{position:relative}
+body.xmas .redhero .topbar span{color:#ffe9b8}
+body.xmas .redhero .xhero{margin-top:26px;max-width:300px}
+body.xmas .redhero .xhero .kicker{color:#ffe9b8}
+body.xmas .redhero .xhero h1{color:#fff;font-size:38px}
+body.xmas .redhero .xhero h1 em{color:#ffe9b8}
+body.xmas .redhero .xhero p{color:#fff3ee;max-width:420px}
+body.xmas .redhero .xhero{max-width:none}
+body.xmas .redhero .xhero h1{max-width:300px}
+body.xmas .giftwrap{position:relative;margin-top:-104px}
+.giftcard.ivory{background:linear-gradient(160deg,#fffdf8 0%,#f7efe3 100%);color:#2b1a14;box-shadow:0 26px 50px -22px #5a0a1688;border:1px solid #efe2cf;transform:rotate(-2deg)}
+.giftcard.ivory::before{border-color:#d9b45f88}
+.giftcard.ivory::after{display:none}
+.giftcard.ivory .rib-v{background:linear-gradient(90deg,#a90f27,#d61f37 50%,#a90f27);box-shadow:none}
+.giftcard.ivory .rib-h{background:linear-gradient(180deg,#a90f27,#d61f37 50%,#a90f27);box-shadow:none}
+.giftcard.ivory .bow path:nth-child(1),.giftcard.ivory .bow path:nth-child(2){fill:#c3132f;stroke:#8d0c22}
+.giftcard.ivory .bow path:nth-child(3){fill:#a90f27}
+.giftcard.ivory .bow circle{fill:#d9b45f}
+.giftcard.ivory .gc-logo{width:104px}
+.giftcard.ivory .gc-label{color:#a8822f}
+.giftcard.ivory .gc-value{color:#b80f28}
+.giftcard.ivory .gc-value small{color:#7a5a2a}
+body.xmas .tag{position:absolute;right:6px;bottom:-26px;transform:rotate(5deg);background:#fff;border:1px solid #ecd7a8;border-radius:6px 14px 14px 6px;
+  padding:8px 14px 8px 30px;box-shadow:0 10px 20px -12px #2b1a1499;display:flex;align-items:center;gap:6px;font-size:13px;color:#7a5512}
+body.xmas .tag::before{content:"";position:absolute;left:10px;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;border:1.5px solid #d9b45f;background:#fffcf7}
+body.xmas .tag .sprig{width:20px;height:20px}
+body.xmas .tag b{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-size:15px;color:#b80f28}
+body.xmas .deal{margin-top:24px}
+body.xmas h2.sec::before{content:"✦";color:#d9b45f;font-size:16px;margin-right:8px;vertical-align:middle}
+body.xmas .redhero .topbar span{display:none}
