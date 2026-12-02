@@ -131,7 +131,7 @@ function render(v){
   <div class="card stack">
     <div class="row"><div><b class="num" style="font-weight:500;white-space:nowrap">${esc(v.code)}</b><div class="muted small">${esc(v.nome)}</div></div>${pill}</div>
     <p class="small" style="margin:0"><b style="font-weight:500">Hoje pode usar:</b> ${esc(cancelled ? "nada (vale " + (v.vencido ? "vencido" : "cancelado") + ")" : [!valeOff ? "vale até " + fmt(v.saldo) : "", !cortOff ? "cortesia" : "", !bonusOff ? "bônus R$ 50" : ""].filter(Boolean).join(" + ") || "nada hoje")}</p>
-    ${noPerks ? `<p class="small" style="margin:0;padding:10px 12px;border-radius:10px;background:#fff4e0;border:1px solid #f0d9ad"><b style="font-weight:500">Cartão Presente de Natal:</b> só saldo, para usar em tudo da comanda. Não tem cortesia nem bônus. Não vale junto com o desconto de aniversário.</p>` : ""}
+    ${noPerks ? `<p class="small" style="margin:0;padding:10px 12px;border-radius:10px;background:#fff4e0;border:1px solid #f0d9ad"><b style="font-weight:500">Cartão Presente de Natal:</b> uso único: os R$ 250 são usados numa conta só, em tudo da comanda. Se a conta der menos, a diferença não fica guardada. Não tem cortesia nem bônus. Não vale junto com o desconto de aniversário.</p>` : ""}
     <p class="muted tiny" style="margin:0">Só consulta: nada é descontado até tocar em Confirmar. Pode conferir na chegada do cliente.</p>
     <div class="balance">
       <div class="card"><span>Saldo do vale</span><b class="num">${fmt(v.saldo)}</b></div>
@@ -174,7 +174,7 @@ function render(v){
     $("#chainOff").onclick = e => { e.preventDefault(); chain = null; render(v); };
   }
   const calc = () => { const pt = chain ? chain.paid : 0, t = parseMoney($("#c-conta").value), f = Math.max(t - pt, 0), bo = cb.checked, pg = bo ? Math.min(f, 50) : Math.min(f, Number(v.saldo));
-    $("#calc").textContent = t > 0 ? `${pt > 0 ? `Já pago nesta conta ${fmt(pt)} · falta ${fmt(f)} · ` : ""}${bo ? "Bônus" : "Vale"} paga ${fmt(pg)} · cobrar à parte ${fmt(f - pg)}${bo ? "" : ` · saldo fica ${fmt(Number(v.saldo) - pg)}`}` : "O sistema desconta do vale o valor da conta, até o saldo."; };
+    $("#calc").textContent = t > 0 ? `${pt > 0 ? `Já pago nesta conta ${fmt(pt)} · falta ${fmt(f)} · ` : ""}${bo ? "Bônus" : "Vale"} paga ${fmt(pg)} · cobrar à parte ${fmt(f - pg)}${bo ? "" : v.perks === false ? ` · uso único: o cartão fica zerado${Number(v.saldo) - pg > 0 ? ` (a diferença de ${fmt(Number(v.saldo) - pg)} não fica guardada)` : ""}` : ` · saldo fica ${fmt(Number(v.saldo) - pg)}`}` : "O sistema desconta do vale o valor da conta, até o saldo."; };
   $("#c-conta").addEventListener("input", calc); [cv, cc, cb].forEach(x => x.addEventListener("change", calc));
   if (chain) calc();
   const recheck = async () => { const el = $("#c-com"); if (!el || chain) return; await checkComanda(el.value); };
@@ -212,7 +212,8 @@ function review(v){
   $("#confirm").innerHTML = `<div class="card confirm stack"><b style="font-weight:500">Confirmar no vale ${esc(v.code)}?</b>${pt > 0 ? `<span class="pill warn" style="align-self:flex-start">Mesma conta da mesa ${esc(chain.com)}</span>` : ""}
     <p>${esc(parts.join(" + "))}</p>
     <div class="caixa"><span>Falta pagar (cobrar no caixa):</span><b>${fmt(rest)}</b><span>Sai ${cb ? "do bônus" : "do vale"}: ${fmt(desc)}</span></div>
-    <p class="small">Conta ${fmt(conta)}${pt > 0 ? ` · <b>mesma conta</b>, já pago com ${esc(chain.codes.join(", "))}: ${fmt(pt)} · falta ${fmt(falta)}` : ""}${cv ? ` · saldo do vale fica ${fmt(Number(v.saldo) - val)}` : ""}</p>
+    <p class="small">Conta ${fmt(conta)}${pt > 0 ? ` · <b>mesma conta</b>, já pago com ${esc(chain.codes.join(", "))}: ${fmt(pt)} · falta ${fmt(falta)}` : ""}${cv ? (v.perks === false ? ` · cartão de uso único: fica zerado` : ` · saldo do vale fica ${fmt(Number(v.saldo) - val)}`) : ""}</p>
+    ${cv && v.perks === false && Number(v.saldo) - val > 0 ? `<p class="err">Cartão de uso único: a conta é menor que o saldo. A diferença de ${fmt(Number(v.saldo) - val)} não fica guardada e não vira troco. Avise o cliente antes de confirmar.</p>` : ""}
     ${cb && falta < 50 ? `<p class="err">O que falta pagar é menor que R$ 50. A diferença do bônus não fica guardada. Avise o cliente antes de confirmar.</p>` : ""}
     <p class="muted small">Mesa ${esc(com)} · ${esc(att)} · cliente ${esc(v.nome)}</p>
     <div class="row" style="justify-content:flex-start"><button class="btn ok" type="button" id="yes">Confirmar</button><button class="btn ghost" type="button" id="no">Corrigir</button></div></div>`;

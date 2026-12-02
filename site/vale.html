@@ -79,13 +79,13 @@
     <ul class="list">
       <li><span>Mostre este vale no caixa. A equipe lê o QR code ou digita o código.</span></li>
       <li class="p-yes"><span>Peça a sua cortesia, 1 drink ou 1 sobremesa do cardápio, na mesma conta em que usar o vale. A cortesia não vale junto com o bônus de R$ 50, que é para outra visita.</span></li>
-      <li class="p-no" hidden><span>O saldo funciona como dinheiro em tudo da comanda: rodízio, drinks, sobremesas e a taxa de serviço. Pode usar tudo de uma vez ou em várias visitas.</span></li>
+      <li class="p-no" hidden><span>O saldo funciona como dinheiro em tudo da comanda: rodízio, drinks, sobremesas e a taxa de serviço. O cartão é usado de uma vez, numa única conta: se a conta der menos, a diferença não fica guardada e não vira troco.</span></li>
       <li><span>Este vale funciona como dinheiro: quem apresentar o código ou o QR code pode usar. Não compartilhe com quem não vai usar. Pode dar de presente.</span></li>
       <li class="p-yes"><span>O vale e a cortesia podem ser usados na mesma mesa do desconto de aniversário. O bônus não vale junto com o desconto de aniversário. Nada disso vale junto com outras promoções.</span></li>
       <li class="p-no" hidden><span>O Cartão Presente não vale junto com o desconto de aniversário nem com outras promoções.</span></li>
       <li class="p-yes"><span>O bônus de R$ 50 vale numa mesa de rodízio, de segunda a quinta, exceto feriados. O bônus é para a próxima visita: libera depois que o vale for usado, a partir do dia seguinte. No dia do bônus, o saldo do vale fica para outra visita. O bônus é usado de uma vez só: se a conta der menos, a diferença não fica guardada.</span></li>
       <li><span>Só para consumo dentro das unidades. Não vale para delivery nem retirada.</span></li>
-      <li><span>Se a conta der menos que o vale, o saldo fica guardado para a próxima visita. O vale não dá troco.</span></li>
+      <li class="p-yes"><span>Se a conta der menos que o vale, o saldo fica guardado para a próxima visita. O vale não dá troco.</span></li>
       <li><span>Guarde este link: o saldo atualiza sozinho a cada uso.</span></li>
     </ul>
   </section>
@@ -146,7 +146,7 @@ const titleCase = s => String(s||"").toLowerCase().replace(/(^|\s)(\S)/g,(m,a,b)
           ${full ? "" : `<div class="sub">de ${fmt(ini)}</div>`}
         </div>
         <div class="perks">${noPerks ? `
-          <div class="perk"><b>Saldo de ${fmt(ini)}</b><span>Vale como dinheiro em tudo da comanda, inclusive na taxa de serviço. Se sobrar, o saldo fica guardado</span><em class="${!semSaldo && !cancelled ? "" : "used"}">${semSaldo ? "Usado" : cancelled ? "Indisponível" : "Disponível"}</em></div>` : `
+          <div class="perk"><b>Saldo de ${fmt(ini)}</b><span>Vale como dinheiro em tudo da comanda, inclusive na taxa de serviço. Uso único: tudo numa conta só</span><em class="${!semSaldo && !cancelled ? "" : "used"}">${semSaldo ? "Usado" : cancelled ? "Indisponível" : "Disponível"}</em></div>` : `
           <div class="perk"><b>Vale de R$ 200</b><span>Vale como dinheiro em qualquer item da comanda</span><em class="${!semSaldo && !cancelled ? "" : "used"}">${semSaldo ? "Usado" : cancelled ? "Indisponível" : "Disponível"}</em></div>
           <div class="perk"><b>Cortesia</b><span>1 drink ou 1 sobremesa do cardápio, na mesma conta em que usar o vale. Não vale junto com o bônus</span><em class="${v.cortesia_usada || semSaldo || cancelled ? "used" : ""}">${v.cortesia_usada ? "Usada" : semSaldo || cancelled ? "Indisponível" : "Disponível"}</em></div>
           <div class="perk"><b>Bônus de R$ 50</b><span>Na visita seguinte à que usar o vale, numa mesa de rodízio, de segunda a quinta, exceto feriados</span><em class="${v.bonus_usado || cancelled ? "used" : ""}">${v.bonus_usado ? "Usado" : cancelled ? "Indisponível" : v.bonus_espera ? "Na próxima visita" : "Disponível"}</em></div>`}
