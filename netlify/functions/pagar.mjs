@@ -6,7 +6,7 @@ import { rpc, createCheckout, siteBase, json } from "../lib/pagamento-lib.mjs";
 const FRIENDLY = {
   ACEITE_OBRIGATORIO: 400, NOME_INVALIDO: 400, TELEFONE_INVALIDO: 400, QUANTIDADE_INVALIDA: 400,
   UNIDADE_INVALIDA: 400, ANIVERSARIO_INVALIDO: 400, FORA_DO_PERIODO: 409, ESGOTADO_HOJE: 409,
-  LIMITE_TELEFONE: 409, MUITAS_TENTATIVAS: 429,
+  LIMITE_TELEFONE: 409, MUITAS_TENTATIVAS: 429, PARA_INVALIDO: 400,
 };
 
 export default async (req) => {
@@ -32,6 +32,7 @@ export default async (req) => {
       p_nome: String(b.nome || "").slice(0, 120), p_tel: String(b.tel || "").slice(0, 30),
       p_aniv: String(b.aniv || "").slice(0, 5), p_unid: String(b.unid || "").slice(0, 20),
       p_qty: teste ? 1 : Number.isInteger(b.qty) ? b.qty : 0, p_optin: b.optin === true, p_lgpd: b.lgpd === true, p_teste: teste,
+      p_para: b.para === "presente" || b.para === "proprio" ? b.para : null,
     });
   } catch (e) {
     const key = String(e.message || "").split(":")[0];

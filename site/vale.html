@@ -78,10 +78,12 @@
     <span class="eyebrow">Como usar</span>
     <ul class="list">
       <li><span>Mostre este vale no caixa. A equipe lê o QR code ou digita o código.</span></li>
-      <li><span>Peça a sua cortesia, 1 drink ou 1 sobremesa do cardápio, na mesma conta em que usar o vale. A cortesia não vale junto com o bônus de R$ 50, que é para outra visita.</span></li>
+      <li class="p-yes"><span>Peça a sua cortesia, 1 drink ou 1 sobremesa do cardápio, na mesma conta em que usar o vale. A cortesia não vale junto com o bônus de R$ 50, que é para outra visita.</span></li>
+      <li class="p-no" hidden><span>O saldo funciona como dinheiro em tudo da comanda: rodízio, drinks, sobremesas e a taxa de serviço. Pode usar tudo de uma vez ou em várias visitas.</span></li>
       <li><span>Este vale funciona como dinheiro: quem apresentar o código ou o QR code pode usar. Não compartilhe com quem não vai usar. Pode dar de presente.</span></li>
-      <li><span>O vale e a cortesia podem ser usados na mesma mesa do desconto de aniversário. O bônus não vale junto com o desconto de aniversário. Nada disso vale junto com outras promoções.</span></li>
-      <li><span>O bônus de R$ 50 vale numa mesa de rodízio, de segunda a quinta, exceto feriados. O bônus é para a próxima visita: libera depois que o vale for usado, a partir do dia seguinte. No dia do bônus, o saldo do vale fica para outra visita. O bônus é usado de uma vez só: se a conta der menos, a diferença não fica guardada.</span></li>
+      <li class="p-yes"><span>O vale e a cortesia podem ser usados na mesma mesa do desconto de aniversário. O bônus não vale junto com o desconto de aniversário. Nada disso vale junto com outras promoções.</span></li>
+      <li class="p-no" hidden><span>O Cartão Presente não vale junto com o desconto de aniversário nem com outras promoções.</span></li>
+      <li class="p-yes"><span>O bônus de R$ 50 vale numa mesa de rodízio, de segunda a quinta, exceto feriados. O bônus é para a próxima visita: libera depois que o vale for usado, a partir do dia seguinte. No dia do bônus, o saldo do vale fica para outra visita. O bônus é usado de uma vez só: se a conta der menos, a diferença não fica guardada.</span></li>
       <li><span>Só para consumo dentro das unidades. Não vale para delivery nem retirada.</span></li>
       <li><span>Se a conta der menos que o vale, o saldo fica guardado para a próxima visita. O vale não dá troco.</span></li>
       <li><span>Guarde este link: o saldo atualiza sozinho a cada uso.</span></li>
@@ -105,7 +107,9 @@ const titleCase = s => String(s||"").toLowerCase().replace(/(^|\s)(\S)/g,(m,a,b)
     const vencido = v.expires_on < hoje;
     const cancelled = v.status !== "ativo" || vencido;
     const semSaldo = Number(v.saldo) <= 0;
-    const full = Number(v.saldo) >= 200;
+    const ini = Number(v.inicial) || 200, noPerks = v.perks === false;
+    const full = Number(v.saldo) >= ini;
+    document.querySelectorAll('.p-yes').forEach(el => el.hidden = noPerks); document.querySelectorAll('.p-no').forEach(el => el.hidden = !noPerks);
     const natal = v.campanha === "natal";
     if (natal) { document.body.classList.add("xmas"); document.title = "Meu Cartão Presente Nashy"; }
     const libera = v.libera_em ? new Date(v.libera_em).toLocaleString("pt-BR",{timeZone:"America/Sao_Paulo",day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"}).replace(","," às") : "";
@@ -115,7 +119,7 @@ const titleCase = s => String(s||"").toLowerCase().replace(/(^|\s)(\S)/g,(m,a,b)
         <div class="foil logo-foil" aria-hidden="true"></div><img class="logo-plain" src="assets/img/nashy-branco.png" alt="Nashy">
         <div class="lux-label">Cartão Presente · Natal 2026</div>
         <div class="lux-from">Presente de <b>${esc(titleCase(v.nome))}</b></div>
-        <div class="lux-value"><span class="foil-text">${fmt(v.saldo)}</span><small>${full ? "para usar no Nashy" : "de saldo, de R$ 200,00"}</small></div>
+        <div class="lux-value"><span class="foil-text">${fmt(v.saldo)}</span><small>${full ? "para usar no Nashy" : "de saldo, de " + fmt(ini)}</small></div>
       </div></div></div>` : `
       <div class="ghero">
         <img class="bgimg" src="assets/img/mesa-posta.jpg" alt="">
@@ -131,19 +135,21 @@ const titleCase = s => String(s||"").toLowerCase().replace(/(^|\s)(\S)/g,(m,a,b)
       </div>`}
       <div class="body">
         ${cancelled ? `<span class="pill red" style="align-self:flex-start">${vencido ? "Vale vencido em " + brDate(v.expires_on) : "Vale cancelado"}</span>` : `
-        ${semSaldo && v.bonus_usado ? `<p class="msg">Este vale já foi todo usado. Obrigado por aproveitar o ${natal ? "Cartão Presente de Natal" : "Black November"} do Nashy!</p>`
+        ${semSaldo && (v.bonus_usado || noPerks) ? `<p class="msg">Este vale já foi todo usado. Obrigado por aproveitar o ${natal ? "Cartão Presente de Natal" : "Black November"} do Nashy!</p>`
+          : natal && noPerks ? `<p class="msg">Feliz Natal! Você ganhou de presente <b>${fmt(ini)} para aproveitar no Nashy</b>. Vale para tudo da comanda: rodízio, drinks e sobremesas. É só escolher o dia e vir.</p>`
           : natal ? `<p class="msg">Feliz Natal! Você ganhou de presente <b>R$ 200 para aproveitar no Nashy</b>, em rodízio, drinks e sobremesas. E, por nossa conta, ainda vem <b>1 drink ou 1 sobremesa</b> de cortesia. É só escolher o dia e vir.</p>`
           : '<p class="msg">Parabéns! Você garantiu o <b>vale exclusivo Black November do Nashy</b>. Agora é só escolher o dia e vir aproveitar.</p>'}
         ${libera ? `<p class="note" style="color:var(--fg)">Pago no cartão de crédito: libera para uso no restaurante em <b>${libera}</b>.</p>` : ""}`}
         <div>
           <div class="lbl">${full ? "Valor do vale" : "Saldo do vale"}</div>
           <div class="value num">${fmt(v.saldo)}</div>
-          ${full ? "" : '<div class="sub">de R$ 200,00</div>'}
+          ${full ? "" : `<div class="sub">de ${fmt(ini)}</div>`}
         </div>
-        <div class="perks">
+        <div class="perks">${noPerks ? `
+          <div class="perk"><b>Saldo de ${fmt(ini)}</b><span>Vale como dinheiro em tudo da comanda, inclusive na taxa de serviço. Se sobrar, o saldo fica guardado</span><em class="${!semSaldo && !cancelled ? "" : "used"}">${semSaldo ? "Usado" : cancelled ? "Indisponível" : "Disponível"}</em></div>` : `
           <div class="perk"><b>Vale de R$ 200</b><span>Vale como dinheiro em qualquer item da comanda</span><em class="${!semSaldo && !cancelled ? "" : "used"}">${semSaldo ? "Usado" : cancelled ? "Indisponível" : "Disponível"}</em></div>
           <div class="perk"><b>Cortesia</b><span>1 drink ou 1 sobremesa do cardápio, na mesma conta em que usar o vale. Não vale junto com o bônus</span><em class="${v.cortesia_usada || semSaldo || cancelled ? "used" : ""}">${v.cortesia_usada ? "Usada" : semSaldo || cancelled ? "Indisponível" : "Disponível"}</em></div>
-          <div class="perk"><b>Bônus de R$ 50</b><span>Na visita seguinte à que usar o vale, numa mesa de rodízio, de segunda a quinta, exceto feriados</span><em class="${v.bonus_usado || cancelled ? "used" : ""}">${v.bonus_usado ? "Usado" : cancelled ? "Indisponível" : v.bonus_espera ? "Na próxima visita" : "Disponível"}</em></div>
+          <div class="perk"><b>Bônus de R$ 50</b><span>Na visita seguinte à que usar o vale, numa mesa de rodízio, de segunda a quinta, exceto feriados</span><em class="${v.bonus_usado || cancelled ? "used" : ""}">${v.bonus_usado ? "Usado" : cancelled ? "Indisponível" : v.bonus_espera ? "Na próxima visita" : "Disponível"}</em></div>`}
         </div>
         ${cancelled ? "" : `
         <div class="use">

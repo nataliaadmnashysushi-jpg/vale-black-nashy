@@ -62,7 +62,7 @@ export function findCheckoutUrl(d) {
 export async function createCheckout(o, f = fetch) {
   const base = siteBase();
   const desc = o.teste ? "Teste do site de vales Nashy"
-    : o.campanha === "natal" ? "Cartão Presente de Natal Nashy (vale de R$ 200)" : "Vale Nashy (R$ 200)";
+    : o.campanha === "natal" ? "Cartão Presente de Natal Nashy (paga R$ 200, usa R$ 250)" : "Vale Nashy (R$ 200)";
   const body = {
     handle: HANDLE,
     order_nsu: orderNsu(o.id),

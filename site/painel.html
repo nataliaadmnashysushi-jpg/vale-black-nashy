@@ -102,6 +102,8 @@ function renderKpis(){
     [`Caixa aprovado · site ${fmt(online.reduce((a,o)=>a+orderValue(o),0))}`, fmt(cash)],
     [`Aguardando Pix · ${fmt(pend.reduce((a,o)=>a+o.qty*200,0))}`, pend.length],
     ["Lote de hoje", `${usedToday} de ${S.settings.daily_limit}`],
+    ...(() => { const ok = S.orders.filter(o=>!o.teste && o.status==="aprovado" && o.campanha==="natal"); const n = k => ok.filter(o=>o.para===k).reduce((a,o)=>a+o.qty,0);
+      return ok.length ? [["Natal: presente · uso próprio", `${n("presente")} · ${n("proprio")}`]] : []; })(),
     ...(alerts ? [["Alertas de pagamento", `<span class="red">${alerts}</span>`]] : [])
   ].map(([l,v])=>`<div class="kpi"><b class="num">${v}</b><span>${l}</span></div>`).join("");
 }
@@ -115,7 +117,7 @@ function orderRows(list, actions){
   return `<div class="tablewrap"><table><thead><tr><th>Pedido</th><th>Cliente</th><th>Vales</th><th>Valor</th><th>Status</th><th>Ações</th></tr></thead><tbody>${
     list.length ? list.map(o=>`<tr><td class="num">#${o.id}<div class="muted tiny">${dt(o.created_at)}</div></td>
       <td>${esc(o.nome)}<div class="muted tiny num">${fmtPhone(o.telefone)} · ${esc(o.unidade_pref)} · aniv. ${esc(o.aniversario)}</div></td>
-      <td class="num">${o.qty} ${campLabel(o.campanha)}</td><td class="num">${fmt(orderValue(o))}<div class="muted tiny">${payInfo(o)}</div><div class="muted tiny">id NSHPED${o.id}</div></td>
+      <td class="num">${o.qty} ${campLabel(o.campanha)}${o.para ? `<div class="muted tiny">${o.para==="presente" ? "🎁 presente" : "uso próprio"}</div>` : ""}</td><td class="num">${fmt(orderValue(o))}<div class="muted tiny">${payInfo(o)}</div><div class="muted tiny">id NSHPED${o.id}</div></td>
       <td>${statusPill(o)}${o.note?`<div class="muted tiny">${esc(o.note)}</div>`:""}${o.alerta?`<div class="tiny" style="color:#ff8a92;max-width:260px">⚠ ${esc(o.alerta)}</div>`:""}</td>
       <td><div class="acts">${actions(o)}</div></td></tr>`).join("")
     : `<tr><td colspan="6" class="muted">Nada por aqui.</td></tr>`}</tbody></table></div>`;
@@ -142,8 +144,8 @@ function render(){
     c.innerHTML = `<div class="tablewrap"><table><thead><tr><th>Código</th><th>Cliente</th><th>Saldo</th><th>Cortesia</th><th>Bônus</th><th>Validade</th><th>Pedido</th></tr></thead><tbody>${
       list.map(v=>`<tr><td class="num"><b style="font-weight:500">${esc(v.code)}</b>${v.status!=="ativo"?' <span class="pill mute">Cancelado</span>':""}</td>
         <td>${esc(v.nome)}<div class="muted tiny num">${fmtPhone(v.telefone)}</div></td><td class="num">${fmt(v.saldo)}</td>
-        <td>${v.cortesia_item?`<span class="pill mute">${esc(v.cortesia_item)}</span>`:'<span class="pill ok">Livre</span>'}</td>
-        <td>${v.bonus_day?`<span class="pill mute">Usado ${brDate(v.bonus_day).slice(0,5)}</span>`:'<span class="pill ok">Livre</span>'}</td>
+        <td>${v.perks===false?'<span class="muted tiny">não tem</span>':v.cortesia_item?`<span class="pill mute">${esc(v.cortesia_item)}</span>`:'<span class="pill ok">Livre</span>'}</td>
+        <td>${v.perks===false?'<span class="muted tiny">não tem</span>':v.bonus_day?`<span class="pill mute">Usado ${brDate(v.bonus_day).slice(0,5)}</span>`:'<span class="pill ok">Livre</span>'}</td>
         <td class="num">${brDate(v.expires_on)}${v.usable_from && new Date(v.usable_from) > new Date() ? `<div class="pill warn">Libera ${dt(v.usable_from)}</div>` : ""}</td><td class="num">#${v.order_id} ${campLabel(v.campanha)}</td></tr>`).join("") || '<tr><td colspan="7" class="muted">Nenhum vale ainda.</td></tr>'}</tbody></table></div>`;
   }
   if (S.tab === "uses") {
@@ -158,7 +160,7 @@ function render(){
     const today = new Date(); const days = d => Math.ceil((new Date(d+"T12:00") - today)/864e5);
     const list = S.vouchers.filter(v=>v.status==="ativo" && (Number(v.saldo)>0 || !v.bonus_day) && days(v.expires_on) >= 0 && days(v.expires_on) <= 30 && match(v.code,v.nome));
     c.innerHTML = `<p class="muted small">Vales que vencem nos próximos 30 dias e ainda têm saldo ou bônus.</p><div class="tablewrap"><table><thead><tr><th>Código</th><th>Cliente</th><th>Falta usar</th><th>Vence</th><th></th></tr></thead><tbody>${
-      list.map(v=>{ const falta=[Number(v.saldo)>0?fmt(v.saldo)+" de saldo":"", !v.bonus_day?"bônus de R$ 50":""].filter(Boolean).join(" e ");
+      list.map(v=>{ const falta=[Number(v.saldo)>0?fmt(v.saldo)+" de saldo":"", !v.bonus_day && v.perks!==false?"bônus de R$ 50":""].filter(Boolean).join(" e ");
         const msg=`Oi, ${v.nome.split(" ")[0]}! Passando para lembrar que o seu ${v.campanha==="natal"?"Cartão Presente de Natal Nashy":"Vale Black Nashy"} (${v.code}) vence em ${brDate(v.expires_on)}. Ainda tem ${falta} para usar. Quando vem nos visitar?`;
         return `<tr><td class="num">${esc(v.code)}</td><td>${esc(v.nome)}</td><td>${esc(falta)}</td><td class="num">${brDate(v.expires_on)} <span class="pill ${days(v.expires_on)<=7?"red":"warn"}">${days(v.expires_on)} dias</span></td>
         <td><a class="btn sm" target="_blank" rel="noopener" href="https://wa.me/${waNumber(v.telefone)}?text=${encodeURIComponent(msg)}">Lembrar no WhatsApp</a></td></tr>`; }).join("") || '<tr><td colspan="5" class="muted">Nenhum vale vencendo nos próximos 30 dias.</td></tr>'}</tbody></table></div>`;
@@ -223,14 +225,15 @@ async function loadCopias(){
   } catch { box.textContent = "Não foi possível ver as cópias agora."; }
 }
 
-function voucherMessage(nome, vales, camp){
+function voucherMessage(nome, vales, camp, perks){
   const first = nome.split(" ")[0];
   const links = vales.map(v=>`${v.code}: ${siteUrl()}vale.html?t=${v.token}`).join("\n");
+  if (camp === "natal" && perks === false) return `Oi, ${first}! Seu Cartão Presente de Natal do Nashy está pronto.\n\nToque no link para abrir o cartão virtual (é ele que você envia para quem vai presentear):\n${links}\n\nCada cartão tem R$ 250 para usar em tudo da comanda: rodízio, drinks, sobremesas e a taxa de serviço. Se sobrar, o saldo fica guardado. Mostre o cartão no caixa. Não vale junto com o desconto de aniversário. Validade de 12 meses.\n\nFeliz Natal!`;
   if (camp === "natal") return `Oi, ${first}! Seu Cartão Presente de Natal do Nashy está pronto.\n\nToque no link para abrir o cartão virtual (é ele que você envia para quem vai presentear):\n${links}\n\nMostre o cartão no caixa. Na mesma conta em que usar o vale, peça a cortesia: 1 drink ou 1 sobremesa do cardápio. A cortesia não vale junto com o bônus. O bônus de R$ 50 fica para outra visita, em outro dia, de segunda a quinta, exceto feriados. Validade de 12 meses.\n\nFeliz Natal!`;
   return `Oi, ${first}! Seu vale exclusivo Black November do Nashy está aprovado.\n\nToque no link para abrir o seu cartão virtual:\n${links}\n\nMostre o cartão no caixa. Na mesma conta em que usar o vale, escolha a sua cortesia: 1 drink ou 1 sobremesa do cardápio. O bônus de R$ 50 fica para outra visita, de segunda a quinta, exceto feriados. Validade de 12 meses.\n\nTe esperamos!`;
 }
 function sendModal(o, vales){
-  const msg = voucherMessage(o.nome, vales, o.campanha);
+  const msg = voucherMessage(o.nome, vales, o.campanha, o.perks);
   $("#modal").innerHTML = `<div class="modal"><div class="card stack"><div class="row"><b style="font-weight:500">Vale(s) do pedido #${o.id}</b><span class="pill ok">Aprovado</span></div>
     <p class="muted small" style="white-space:pre-wrap">${esc(msg)}</p>
     <a class="btn" target="_blank" rel="noopener" href="https://wa.me/${waNumber(o.telefone)}?text=${encodeURIComponent(msg)}">Enviar no WhatsApp</a>
@@ -330,8 +333,8 @@ $("#export").onclick = () => {
   if (S.tab === "vouchers" || S.tab === "remind") return downloadCSV(`vales-${d}.csv`, [["Código","Cliente","Telefone","Saldo","Cortesia","Bônus usado","Validade","Status","Pedido"],
     ...S.vouchers.map(v=>[v.code,v.nome,v.telefone,String(v.saldo).replace(".",","),v.cortesia_item,v.bonus_day||"",v.expires_on,v.status,v.order_id])]);
   const list = S.tab === "pend" ? S.orders.filter(o=>o.status==="pendente") : S.orders;
-  downloadCSV(`pedidos-${d}.csv`, [["Pedido","Identificador","Data","Cliente","Telefone","Aniversário","Unidade","Vales","Valor","Status","Campanha","Canal","Pagamento","Parcelas","Transação InfinitePay","Teste","Alerta","Novidades","Comprovante"],
-    ...list.map(o=>[o.id,"NSHPED"+o.id,dtY(o.created_at),o.nome,o.telefone,o.aniversario,o.unidade_pref,o.qty,String(orderValue(o)).replace(".",","),o.status,o.campanha,o.canal,METHOD[o.pay_method]||o.pay_method||"",o.installments||"",o.transaction_nsu||"",o.teste?"sim":"",o.alerta||"",o.optin?"sim":"não",(o.receipt_path||o.receipt_url)?"sim":"não"])]);
+  downloadCSV(`pedidos-${d}.csv`, [["Pedido","Identificador","Data","Cliente","Telefone","Aniversário","Unidade","Vales","Valor","Status","Campanha","Canal","Pagamento","Parcelas","Transação InfinitePay","Teste","Alerta","Novidades","Comprovante","Para"],
+    ...list.map(o=>[o.id,"NSHPED"+o.id,dtY(o.created_at),o.nome,o.telefone,o.aniversario,o.unidade_pref,o.qty,String(orderValue(o)).replace(".",","),o.status,o.campanha,o.canal,METHOD[o.pay_method]||o.pay_method||"",o.installments||"",o.transaction_nsu||"",o.teste?"sim":"",o.alerta||"",o.optin?"sim":"não",(o.receipt_path||o.receipt_url)?"sim":"não",o.para==="presente"?"presente":o.para==="proprio"?"uso próprio":""])]);
 };
 
 // ---------- Pagamento online ----------
