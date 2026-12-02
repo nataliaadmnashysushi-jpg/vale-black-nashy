@@ -465,3 +465,5 @@ body.xmas .varal .pola figcaption,body.xmas .varal .pola.picked figcaption{paddi
   background:var(--gold-foil);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:foilmove 7s linear infinite}
 body.xmas .varal .pola.picked{box-shadow:0 0 0 3px #e2bd62,0 0 28px 6px #f3c96baa,0 18px 30px -14px #5a0614aa}
 body.xmas .polas.varal .ou{background:#fffaf3;color:var(--red)}
+/* cortesia: legenda em branco para leitura melhor sobre o vermelho */
+body.xmas .varal .pola figcaption,body.xmas .varal .pola.picked figcaption{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:#fff;animation:none;font-size:19px;text-shadow:0 1px 2px #5a061488}
