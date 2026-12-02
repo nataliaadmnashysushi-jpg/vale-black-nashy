@@ -10,81 +10,90 @@
 <meta property="og:image" content="https://vale-black-nashy.netlify.app/assets/img/mesa.jpg">
 <meta property="og:url" content="https://vale-black-nashy.netlify.app/">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#0a1912">
+<meta name="theme-color" content="#fbf6ee">
 <link rel="icon" href="assets/img/logo.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Poppins:wght@300;400;500;600&display=swap">
 <link rel="stylesheet" href="assets/style.css">
 </head>
-<body class="natal">
+<body class="xmas">
 
 <main id="venda" class="view">
-  <section class="hero">
-    <div class="stars" aria-hidden="true"></div>
-    <img class="brand" src="assets/img/logo.jpg" alt="Nashy Sushi">
-    <span class="ribbon">Cartão Presente de Natal</span>
-    <h1>Pague R$ 200,<br><span>presenteie R$ 250</span></h1>
-    <p style="font-size:18px;font-weight:400">+ 1 drink ou 1 sobremesa <span class="gold">por nossa conta</span></p>
-    <p class="muted">O presente de Natal que vira rodízio, drinks e sobremesas no Nashy. São R$ 200 para usar com a cortesia e mais R$ 50 de bônus para outra visita, em qualquer uma das 4 unidades, por 12 meses.</p>
-    <div class="paybadges"><span>Pix</span><span>Cartão de crédito</span><span>Vale na hora</span></div>
+  <div class="topbar"><span class="logo"><img src="assets/img/logo-branco.png" alt="Nashy Sushi"></span><span>Natal 2026</span></div>
+
+  <section class="xhero">
+    <span class="kicker">Cartão Presente Nashy</span>
+    <h1>O presente de Natal que <em>vira rodízio.</em></h1>
+    <p>Você paga <b>R$ 200</b> e quem ganha leva <b>R$ 250 em Nashy</b>, com 1 drink ou 1 sobremesa por nossa conta. Chega na hora, pelo link, pronto para presentear.</p>
   </section>
-  <img class="photo" src="assets/img/mesa.jpg" alt="Mesa do Nashy com sushis, pratos quentes e drinks" width="1200" height="800">
 
-  <div class="offer">
-    <div class="card"><div class="v">R$ 200</div><div class="muted tiny">vale + 1 drink ou 1 sobremesa</div></div>
-    <div class="plus">+</div>
-    <div class="card"><div class="v red">R$ 50</div><div class="muted tiny">bônus em outra visita</div></div>
+  <div class="giftcard" aria-label="Cartão Presente Nashy">
+    <div class="rib-v"></div><div class="rib-h"></div>
+    <svg class="bow" viewBox="0 0 74 66" aria-hidden="true"><path d="M37 33C26 14 6 10 6 24s20 14 31 9z" fill="#c8203c" stroke="#8d0c22" stroke-width="2"/><path d="M37 33C48 14 68 10 68 24S48 38 37 33z" fill="#c8203c" stroke="#8d0c22" stroke-width="2"/><path d="M33 34l-12 28 9-4 5 7 3-31zM41 34l12 28-9-4-5 7-3-31z" fill="#b3122e"/><circle cx="37" cy="33" r="7" fill="#9e0f27"/></svg>
+    <img class="gc-logo" src="assets/img/logo-branco.png" alt="">
+    <div class="gc-label">Cartão Presente · Natal</div>
+    <div class="gc-value">R$ 250<small>R$ 200 + R$ 50 de bônus</small></div>
   </div>
 
-  <div class="card stack" id="lotCard" style="gap:8px">
-    <span class="muted tiny" id="lotNote">Os cartões presente são vendidos em lotes diários limitados.</span>
-  </div>
-
-  <button class="btn" type="button" data-go="cadastro">Comprar meu Cartão Presente</button>
-
-  <section class="giftbox stack">
-    <span class="eyebrow">Como funciona</span>
-    <ul class="list">
-      <li><span>Pague no Pix ou no cartão de crédito, na página segura da InfinitePay.</span></li>
-      <li><span>Pagou, recebeu: o Cartão Presente aparece na sua tela na hora, com o link para enviar a quem você vai presentear.</span></li>
-      <li><span>Funciona como dinheiro: use no que quiser da comanda, como rodízio, drinks e sobremesas.</span></li>
-      <li><span>Na mesma conta em que usar o vale, peça a cortesia: 1 drink ou 1 sobremesa do cardápio.</span></li>
-      <li><span>Os R$ 50 de bônus ficam para outra visita, numa mesa de rodízio, de segunda a quinta, exceto feriados.</span></li>
-      <li><span>Vale em qualquer uma das 4 unidades: Savassi, Lourdes, São Pedro ou Contagem.</span></li>
+  <section class="deal">
+    <div class="pay"><span class="muted">Você paga</span><b class="num" id="payVal">R$ 200</b></div>
+    <ul>
+      <li><i>🎁</i><span><b>Vale de R$ 200</b><br><span class="muted small">funciona como dinheiro na comanda</span></span><em>R$ 200</em></li>
+      <li><i>🍹</i><span><b>1 drink ou 1 sobremesa</b><br><span class="muted small">por nossa conta, na mesma conta do vale</span></span><em>grátis</em></li>
+      <li><i>✨</i><span><b>Bônus para a próxima visita</b><br><span class="muted small">numa mesa de rodízio, de segunda a quinta</span></span><em>R$ 50</em></li>
     </ul>
+    <div class="sum"><span>Quem ganha leva</span><b>R$ 250 + cortesia</b></div>
+  </section>
+
+  <div class="lot" id="lotCard"><span>⏳</span><span id="lotNote">Vendido em lotes diários limitados.</span></div>
+  <button class="btn" type="button" data-go="cadastro">Comprar Cartão Presente</button>
+
+  <section class="stack">
+    <h2 class="sec">Para presentear quem você quiser</h2>
+    <div class="chipsx"><span>Amigo secreto</span><span>Pais e sogros</span><span>Equipe e clientes</span><span>Casal</span><span>Quem já tem tudo</span></div>
+    <p class="muted">Até 4 cartões por compra, cada um com o seu link. Vale 12 meses em qualquer uma das 4 unidades: Savassi, Lourdes, São Pedro e Contagem.</p>
   </section>
 
   <section class="stack">
-    <span class="eyebrow">Cortesia: 1 drink ou 1 sobremesa</span>
+    <h2 class="sec">Como funciona</h2>
+    <div class="stepsx">
+      <div><b class="n">1</b><span><strong>Compre em 1 minuto</strong><p>Pix ou cartão de crédito, na página segura da InfinitePay.</p></span></div>
+      <div><b class="n">2</b><span><strong>Receba na hora</strong><p>O Cartão Presente aparece na sua tela assim que o pagamento é aprovado.</p></span></div>
+      <div><b class="n">3</b><span><strong>Envie para quem vai ganhar</strong><p>Mande o link no WhatsApp. No caixa, é só mostrar o QR code.</p></span></div>
+    </div>
+  </section>
+
+  <img class="photo" src="assets/img/mesa.jpg" alt="Mesa do Nashy com sushis, pratos quentes e drinks" width="1200" height="800" loading="lazy">
+
+  <section class="stack">
+    <h2 class="sec">A cortesia: 1 drink ou 1 sobremesa</h2>
     <div class="duo">
       <figure><img src="assets/img/drink.jpg" alt="Drink vermelho com morangos" loading="lazy"><figcaption>1 drink</figcaption></figure>
       <figure><img src="assets/img/sobremesa.jpg" alt="Petit gâteau com sorvete" loading="lazy"><figcaption>ou 1 sobremesa</figcaption></figure>
     </div>
-    <p class="muted small">Qualquer drink ou sobremesa do nosso cardápio, por nossa conta.</p>
   </section>
 
   <section>
-    <span class="eyebrow">Regras</span>
-    <details open><summary>Validade</summary><p>O vale, a cortesia e o bônus vencem na mesma data: 12 meses depois da compra. A data aparece no Cartão Presente. Como o bônus é para a visita seguinte, use o vale com antecedência para aproveitar o bônus dentro da validade.</p></details>
+    <h2 class="sec" style="margin-bottom:8px">Regras</h2>
+    <details><summary>Validade</summary><p>O vale, a cortesia e o bônus vencem na mesma data: 12 meses depois da compra. A data aparece no Cartão Presente. Como o bônus é para a visita seguinte, use o vale com antecedência para aproveitar o bônus dentro da validade.</p></details>
     <details><summary>Pagamento</summary><p>Pix ou cartão de crédito, na página segura da InfinitePay. No Pix, o Cartão Presente já pode ser usado assim que aparece na tela. <span class="holdtxt">No cartão de crédito, ele libera para uso no restaurante 24 horas depois da compra.</span> As condições de parcelamento aparecem na tela de pagamento antes de você confirmar.</p></details>
     <details><summary>Quando recebo</summary><p>Na hora. Assim que o pagamento é aprovado, o Cartão Presente aparece na sua tela, com o link para guardar ou enviar no WhatsApp. Se fechar a página antes, fale com a gente no WhatsApp que reenviamos.</p></details>
     <details><summary>Para dar de presente</summary><p>O Cartão Presente funciona como dinheiro: quem apresentar o código ou o QR code no caixa usa o vale, a cortesia e o bônus. Envie o link só para quem vai receber o presente. O Nashy não se responsabiliza por vales usados por outras pessoas com o código compartilhado.</p></details>
     <details><summary>Bônus em outra visita</summary><p>O bônus de R$ 50 vale como dinheiro numa mesa de rodízio, de segunda a quinta, exceto feriados. Ele libera depois que o vale for usado, a partir do dia seguinte. No dia em que usar o bônus, o saldo do vale fica para outra visita. O bônus é usado de uma vez só: se a conta der menos de R$ 50, a diferença não fica guardada.</p></details>
     <details><summary>Mais de um bônus na mesma mesa</summary><p>Cada bônus precisa de um rodízio na comanda. Dois bônus na mesma mesa só com dois ou mais rodízios.</p></details>
     <details><summary>Saldo</summary><p>Se a conta der menos que o vale, o saldo fica guardado no mesmo Cartão Presente para a próxima visita, dentro da validade. O vale não dá troco e não é trocado por dinheiro.</p></details>
-    <details><summary>Quantos posso comprar</summary><p>Até 4 por compra. Cada um tem o seu código, a sua cortesia e o seu bônus, e pode ir para uma pessoa diferente.</p></details>
     <details><summary>Promoções</summary><p>O vale e a cortesia podem ser usados na mesma mesa de quem está com o desconto de aniversário. O bônus de R$ 50 não vale junto com o desconto de aniversário. O vale, a cortesia e o bônus não valem junto com outras promoções.</p></details>
     <details><summary>Onde usar</summary><p>Só para consumo dentro das unidades. Não vale para delivery nem para retirada.</p></details>
     <details><summary>Não é reserva</summary><p>O Cartão Presente não garante mesa. Reservas só na Savassi, para grupos de 6 ou mais.</p></details>
   </section>
 
-  <button class="btn" type="button" data-go="cadastro">Comprar meu Cartão Presente</button>
+  <div class="stickybuy"><button class="btn" type="button" data-go="cadastro">Comprar Cartão Presente · R$ 200</button></div>
 </main>
 
 <main id="cadastro" class="view" hidden>
   <div class="stack" id="formStep">
     <button type="button" class="muted small" data-go="venda" style="background:none;border:0;text-align:left;padding:0;color:var(--muted)">← Voltar</button>
-    <h2>Seus dados</h2>
+    <h2 class="sec">Seus dados</h2>
     <p class="muted">É no seu nome que o Cartão Presente fica registrado. Depois do pagamento você recebe o link para enviar a quem vai presentear.</p>
     <form id="signup" class="stack" novalidate>
       <div class="field"><label for="f-nome">Nome completo</label><input id="f-nome" required autocomplete="name" maxlength="120"></div>
@@ -130,6 +139,7 @@ async function loadStatus(){
     document.querySelectorAll(".holdtxt").forEach(el => el.textContent = h > 0
       ? `No cartão de crédito, ele libera para uso no restaurante ${h} horas depois da compra.` : "No cartão de crédito também.");
     if (status.open) $("#lotNote").textContent = `Vendas até ${brDate(status.end)}. Lote de hoje limitado.`;
+    $("#payVal").textContent = "R$ " + value.toFixed(0);
     else { $("#lotNote").textContent = closedMsg(); document.querySelectorAll('[data-go="cadastro"]').forEach(b => b.textContent = status.after ? "Vendas encerradas" : (status.before ? "Vendas abrem em breve" : "Lote de hoje esgotado")); }
   } catch(e) {}
 }

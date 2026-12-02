@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <title>Seu Cartão Presente Nashy</title>
-<meta name="theme-color" content="#0a1912">
+<meta name="theme-color" content="#fbf6ee">
 <link rel="icon" href="assets/img/logo.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Poppins:wght@300;400;500;600&display=swap">
 <link rel="stylesheet" href="assets/style.css">
 <style>
   .spin{width:34px;height:34px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--gold);animation:r 1s linear infinite;margin:0 auto}
@@ -17,13 +17,9 @@
   .vlink .code{font-size:18px;letter-spacing:.1em;font-weight:500}
 </style>
 </head>
-<body class="natal">
+<body class="xmas">
 <main class="view">
-  <section class="hero">
-    <div class="stars" aria-hidden="true"></div>
-    <img class="brand" src="assets/img/logo.jpg" alt="Nashy Sushi" style="width:150px">
-    <span class="ribbon">Cartão Presente de Natal</span>
-  </section>
+  <div class="topbar"><span class="logo"><img src="assets/img/logo-branco.png" alt="Nashy Sushi"></span><span>Cartão Presente · Natal</span></div>
   <div id="box" class="stack" aria-live="polite">
     <div class="spin" aria-hidden="true"></div>
     <p class="muted" style="text-align:center">Conferindo o seu pagamento…</p>
@@ -48,7 +44,7 @@ function renderPaid(o){
   waText = `Meu Cartão Presente de Natal Nashy:\n` + links.map(v => `${v.code}: ${v.url}`).join("\n");
   box.innerHTML = `
     <div class="stack" style="text-align:center;gap:10px">
-      <h1 style="font-size:30px">Pagamento confirmado!</h1>
+      <h1 class="serif" style="font-size:34px;color:var(--green)">Pagamento confirmado!</h1>
       <p>${esc(o.nome)}, ${links.length > 1 ? `seus ${links.length} Cartões Presente estão prontos` : "seu Cartão Presente está pronto"}.</p>
     </div>
     ${hold ? `<p class="note">Pago no cartão de crédito: libera para uso no restaurante em <b>${when(hold.usable_from)}</b>. Já pode guardar e enviar o link.</p>` : ""}
