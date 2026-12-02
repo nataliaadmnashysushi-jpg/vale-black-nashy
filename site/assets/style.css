@@ -481,3 +481,21 @@ body.xmas .deal .sum1 small{font-size:13px;color:#fbe9e9}
 .seg2 label:has(input:checked){border-color:var(--red);color:var(--red);font-weight:600;box-shadow:0 0 0 1px var(--red) inset;background:#fff6f6}
 .seg2 label:has(input:focus-visible){outline:2px solid var(--red);outline-offset:2px}
 body.xmas .varal .pola{cursor:default}
+/* Natal: destaque dos R$ 50 de presente */
+.gift50{display:inline-flex;align-items:center;gap:8px;margin:14px 0 0;padding:9px 16px;border-radius:999px;background:#fffaf3;color:#7d0819;font-size:15px;box-shadow:0 0 0 2px #e9cf8a,0 10px 24px -12px #3a020b}
+.gift50 b{color:#b80f28;font-weight:600}
+.deal .eq{display:grid;grid-template-columns:1fr auto 1.15fr auto 1fr;align-items:center;gap:6px;margin:2px 0 10px}
+.deal .eqb{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;padding:12px 4px;border-radius:14px;border:1px solid var(--line);background:#fff}
+.deal .eqb small{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#7a5c61}
+.deal .eqb b{font-family:"Playfair Display",Georgia,serif;font-size:24px;line-height:1.1;color:#2a1418}
+.deal .eqb em{font-style:normal;font-size:11px;color:#7d0819;font-weight:600}
+.deal .eqb.gift{border:2px solid #d6ad55;background:#fff7e3;box-shadow:0 10px 22px -14px #a47a2b}
+.deal .eqb.gift b{color:#b80f28;font-size:30px}
+.deal .eqb.total{border:0;color:#fff;background:radial-gradient(120% 100% at 25% 0%,#e3263d 0%,#b80f28 55%,#7d0819 100%)}
+.deal .eqb.total small{color:#f3d58e}
+.deal .eqb.total b{background:linear-gradient(115deg,#e9cf8a,#fff6d8 40%,#d6ad55 70%,#f2dc9c);-webkit-background-clip:text;background-clip:text;color:transparent}
+.deal .op{font-family:"Playfair Display",Georgia,serif;font-size:22px;font-weight:700;color:#b80f28}
+.deal .eqnote{margin:0;font-size:13.5px;line-height:1.5;color:#5c4246;text-align:center}
+.deal p.pay{display:flex;justify-content:space-between;align-items:baseline;margin:0;padding-top:12px;border-top:1px dashed var(--line)}
+p.gift50{width:fit-content;max-width:100%;color:#7d0819!important;font-style:normal;font-family:Poppins,system-ui,sans-serif;line-height:1.35}
+p.gift50 b{color:#b80f28!important}
