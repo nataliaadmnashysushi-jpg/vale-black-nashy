@@ -396,3 +396,13 @@ body.xmas .redhero{background:
 @media (prefers-reduced-motion: reduce){.lux-card,.foil,.lux-card .foil-text,body.xmas .redhero .snow i{animation:none}}
 /* logo do cartão: branco sólido para leitura, com leve sombra */
 .lux-card .logo-foil{background:#fffaf2;animation:none;width:136px;filter:drop-shadow(0 2px 3px #5a061499)}
+
+/* guirlanda dourada no cartão (inspirada nas caixas vermelhas da joalheria francesa) */
+.lux-card .front::before{inset:9px;opacity:.9}
+.lux-card .garland{position:absolute;inset:14px;border-radius:10px;padding:5px;pointer-events:none;
+  background:radial-gradient(circle,#f3dc9c 0 1.3px,transparent 1.6px) 0 0/8px 8px;
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:.85}
+.lux-card .garland::after{content:"";position:absolute;inset:5px;border-radius:7px;border:1px solid #e9cf8a99}
+.lux-card .satin,.lux-card .bowlux{z-index:2}
+body.xmas .redhero .xhero p.lead{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-size:19px;line-height:1.4;color:#fff3e6;max-width:320px}
+body.xmas .redhero{padding-bottom:130px}
