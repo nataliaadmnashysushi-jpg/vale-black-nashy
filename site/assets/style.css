@@ -256,3 +256,26 @@ body.xmas .pola img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;b
 body.xmas .pola figcaption{font-family:"Playfair Display",Georgia,serif;font-weight:700;font-size:18px;text-align:center;padding:10px 0 12px;color:var(--green)}
 body.xmas .polas .ou{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);z-index:2;width:46px;height:46px;border-radius:50%;
   background:var(--red);color:#fff;display:grid;place-items:center;font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:700;font-size:17px;box-shadow:0 6px 14px -4px #b3122e88}
+
+/* ---------- Natal nas cores da marca: vermelho protagonista, preto e branco ---------- */
+body.xmas{--green:#1c1414; --red:#c3132f; --gold:#c9a45c; --bg:#fbf7f1}
+body.xmas .topbar span{color:var(--red)}
+body.xmas .xhero h1{color:#1c1414}
+body.xmas h2.sec{color:var(--red)}
+.giftcard{background:linear-gradient(135deg,#231a1a 0%,#120d0d 65%,#0b0808 100%);box-shadow:0 22px 40px -18px #1c141499}
+.giftcard::before{border-color:#c9a45c66}
+.giftcard .gc-label{color:#e2c78a}
+.giftcard .gc-value small{color:#e2c78a}
+body.xmas .deal li em{color:var(--red)}
+body.xmas .deal .sum2 div{background:var(--red)}
+body.xmas .stepsx b.n{background:var(--red)}
+body.xmas .pola figcaption{color:#1c1414}
+body.xmas .feature figcaption{background:linear-gradient(180deg,transparent,rgba(20,12,12,.88) 55%)}
+body.xmas .feature figcaption span{color:#f3c9cf}
+body.xmas .lot{background:#fdf0f1;border-color:#f3c9cf;color:#8f0f24}
+/* toque natalino discreto: ramo de azevinho ao lado do logo */
+body.xmas .topbar{position:relative}
+body.xmas .holly{width:26px;height:26px;margin-left:6px;vertical-align:middle}
+.giftcard .rib-h{top:40%}
+.giftcard .bow{top:calc(40% - 22px)}
+.giftcard .gc-value small{max-width:210px}
