@@ -98,7 +98,8 @@
       <li class="p-yes"><span>O bônus de R$ 50 vale numa mesa de rodízio, de segunda a quinta, exceto feriados. O bônus é para a próxima visita: libera depois que o vale for usado, a partir do dia seguinte. No dia do bônus, o saldo do vale fica para outra visita. O bônus é usado de uma vez só: se a conta der menos, a diferença não fica guardada.</span></li>
       <li><span>Só para consumo dentro das unidades. Não vale para delivery nem retirada.</span></li>
       <li class="p-yes"><span>Se a conta der menos que o vale, o saldo fica guardado para a próxima visita. O vale não dá troco.</span></li>
-      <li><span>Guarde este link: o saldo atualiza sozinho a cada uso.</span></li>
+      <li class="p-yes"><span>Guarde este link: o saldo atualiza sozinho a cada uso.</span></li>
+      <li class="p-no" hidden><span>Guarde este link: é nele que está o QR code do seu cartão.</span></li>
     </ul>
   </section>
 </main>
@@ -180,7 +181,7 @@ const titleCase = s => String(s||"").toLowerCase().replace(/(^|\s)(\S)/g,(m,a,b)
     if (temCarta) card.insertAdjacentHTML("beforeend", `<div class="carta" id="carta">
       <p class="ct-eyebrow">Cartão Presente · Natal 2026</p>
       <h2>Como usar o seu presente</h2>
-      <p class="ct-sub">Presente de ${esc(v.nome || "")}</p>
+      <p class="ct-sub">Presente de ${esc(titleCase(v.nome))}</p>
       <ol>
         <li><i>1</i><span><b>${fmt(ini)} para usar no Nashy.</b> Vale como dinheiro em tudo da comanda: rodízio, drinks, sobremesas e taxa de serviço.</span></li>
         <li><i>2</i><span><b>Uso único.</b> O cartão é usado inteiro numa única conta. Se a conta der menos que ${fmt(ini)}, a diferença não fica guardada, não vira troco e não é trocada por dinheiro. Se der mais, o restante é pago no caixa.</span></li>
@@ -193,7 +194,7 @@ const titleCase = s => String(s||"").toLowerCase().replace(/(^|\s)(\S)/g,(m,a,b)
       <div class="ct-foot"><img src="assets/img/nashy-vermelho.png" alt="Nashy"><span>Feliz Natal!</span></div>
     </div>`);
     if (temCarta) $("#save").textContent = "Salvar imagens (cartão e regras)";
-    $("#save").hidden = cancelled; $("#how").hidden = cancelled;
+    $("#save").hidden = cancelled; $("#how").hidden = cancelled || temCarta;
     $("#save").onclick = async () => {
       try {
         $("#gift").classList.add("capturing");
