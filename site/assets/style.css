@@ -173,8 +173,7 @@ body.xmas{
 body.xmas .serif{font-family:"Playfair Display",Georgia,serif}
 body.xmas .view{gap:26px}
 body.xmas .topbar{display:flex;justify-content:space-between;align-items:center}
-body.xmas .topbar .logo{background:var(--green);border-radius:12px;padding:8px 12px;display:flex}
-body.xmas .topbar .logo img{width:96px;display:block}
+body.xmas .topbar .logo{width:116px;height:auto;display:block}
 body.xmas .topbar span{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--green);font-weight:600}
 body.xmas .xhero{display:flex;flex-direction:column;gap:14px;text-align:left}
 body.xmas .xhero .kicker{color:var(--red);font-weight:600;font-size:13px;letter-spacing:.14em;text-transform:uppercase}
@@ -188,7 +187,7 @@ body.xmas .xhero p{font-size:16px;color:var(--fg)}
 .giftcard .rib-v{position:absolute;top:0;bottom:0;right:22%;width:22px;background:linear-gradient(90deg,#9e0f27,#c8203c 50%,#9e0f27)}
 .giftcard .rib-h{position:absolute;left:0;right:0;top:58%;height:22px;background:linear-gradient(180deg,#9e0f27,#c8203c 50%,#9e0f27)}
 .giftcard .bow{position:absolute;right:calc(22% - 26px);top:calc(58% - 22px);width:74px;height:66px}
-.giftcard .gc-logo{position:relative;width:92px;filter:brightness(0) invert(1);opacity:.95}
+.giftcard .gc-logo{position:relative;width:104px;display:block}
 .giftcard .gc-label{position:relative;font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:#d8b56a;margin-top:8px}
 .giftcard .gc-value{position:absolute;left:22px;bottom:18px;font-family:"Playfair Display",Georgia,serif;font-size:40px;font-weight:700;line-height:1}
 .giftcard .gc-value small{display:block;font-family:var(--font);font-size:12px;font-weight:500;color:#d8b56a;letter-spacing:.06em;margin-top:6px}

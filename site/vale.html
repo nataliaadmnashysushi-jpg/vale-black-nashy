@@ -93,7 +93,7 @@ const titleCase = s => String(s||"").toLowerCase().replace(/(^|\s)(\S)/g,(m,a,b)
         <img class="bgimg" src="assets/img/mesa-posta.jpg" alt="">
         <div class="shade"></div>${natal ? '<div class="ribbonv"></div>' : ""}
         <div class="top">
-          <img src="assets/img/logo-branco.png" alt="Nashy Sushi">
+          <img src="assets/img/${natal ? "nashy-branco.png" : "logo-branco.png"}" alt="Nashy Sushi">
           <div class="tag">${natal ? "Cartão Presente<br>Natal Nashy" : "Vale exclusivo<br>Black November"}<i></i></div>
         </div>
         <div class="who">
