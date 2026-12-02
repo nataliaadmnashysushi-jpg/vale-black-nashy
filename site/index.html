@@ -19,7 +19,7 @@
 <body class="xmas">
 
 <main id="venda" class="view">
-  <header class="redhero">
+  <header class="redhero"><div class="snow" aria-hidden="true"><i style="--x:6%;--d:0s;--t:9s;--s:4px"></i><i style="--x:18%;--d:3s;--t:11s;--s:3px"></i><i style="--x:30%;--d:1s;--t:8s;--s:5px"></i><i style="--x:44%;--d:5s;--t:12s;--s:3px"></i><i style="--x:57%;--d:2s;--t:10s;--s:4px"></i><i style="--x:68%;--d:6s;--t:9s;--s:3px"></i><i style="--x:79%;--d:1.5s;--t:13s;--s:5px"></i><i style="--x:91%;--d:4s;--t:10s;--s:3px"></i><i style="--x:12%;--d:7s;--t:12s;--s:3px"></i><i style="--x:50%;--d:8s;--t:9s;--s:4px"></i><i style="--x:85%;--d:9s;--t:11s;--s:4px"></i><i style="--x:38%;--d:4.5s;--t:14s;--s:3px"></i></div>
     <svg class="ornaments" viewBox="0 0 160 120" aria-hidden="true">
       <g stroke="#e8c77a" stroke-width="1"><line x1="30" y1="0" x2="30" y2="52"/><line x1="78" y1="0" x2="78" y2="78"/><line x1="128" y1="0" x2="128" y2="40"/></g>
       <g><rect x="26" y="50" width="8" height="5" rx="1" fill="#e8c77a"/><circle cx="30" cy="66" r="12" fill="#fff"/><path d="M19 64h22" stroke="#e8c77a" stroke-width="1.5"/>
@@ -30,19 +30,27 @@
     <section class="xhero">
       <span class="kicker">Cartão Presente Nashy</span>
       <h1>O presente de Natal que <em>vira encontro à mesa.</em></h1>
-      <p>Neste Natal, dê a quem você ama uma noite no Nashy. Você paga <b>R$ 200</b> e quem ganha recebe <b>R$ 200 para usar no Nashy</b>, com 1 drink ou 1 sobremesa por nossa conta. E ainda ganha <b>R$ 50 de bônus para usar numa próxima visita</b>.</p>
+      <p class="lead">Neste Natal, dê a quem você ama uma noite à mesa no Nashy.</p>
     </section>
   </header>
 
-  <div class="giftwrap">
-    <div class="giftcard ivory" aria-label="Cartão Presente Nashy">
-      <div class="rib-v"></div><div class="rib-h"></div>
-      <svg class="bow" viewBox="0 0 74 66" aria-hidden="true"><path d="M37 33C26 14 6 10 6 24s20 14 31 9z" fill="#c3132f" stroke="#8d0c22" stroke-width="2"/><path d="M37 33C48 14 68 10 68 24S48 38 37 33z" fill="#c3132f" stroke="#8d0c22" stroke-width="2"/><path d="M33 34l-12 28 9-4 5 7 3-31zM41 34l12 28-9-4-5 7-3-31z" fill="#a90f27"/><circle cx="37" cy="33" r="7" fill="#d9b45f"/></svg>
-      <img class="gc-logo" src="assets/img/nashy-vermelho.png" alt="">
-      <div class="gc-label">Cartão Presente · Natal</div>
-      <div class="gc-value">R$ 200<small>+ 1 drink ou 1 sobremesa<br>+ R$ 50 de bônus na próxima visita</small></div>
+  <div class="lux-scene">
+    <div class="lux-card" id="luxCard" role="button" tabindex="0" aria-label="Cartão Presente Nashy. Toque para virar.">
+      <div class="face front">
+        <div class="garland"></div><div class="sheen"></div>
+        <div class="satin"><svg class="bowlux" viewBox="0 0 90 70" aria-hidden="true"><defs><linearGradient id="gS" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3cf"/><stop offset=".45" stop-color="#d8b05a"/><stop offset=".7" stop-color="#f6e2a8"/><stop offset="1" stop-color="#b58a35"/></linearGradient></defs><path d="M45 35C32 12 6 8 6 25s26 17 39 10z" fill="url(#gS)"/><path d="M45 35C58 12 84 8 84 25S58 42 45 35z" fill="url(#gS)"/><path d="M40 36l-13 32 10-5 6 7 3-34zM50 36l13 32-10-5-6 7-3-34z" fill="#c89b45"/><ellipse cx="45" cy="35" rx="8" ry="7" fill="#e7c77a"/></svg></div>
+        <div class="foil logo-foil" aria-hidden="true"></div>
+        <div class="lux-label">Cartão Presente · Natal 2026</div>
+        <div class="lux-value"><span class="foil-text">R$ 200</span><small>+ 1 drink ou 1 sobremesa<br>+ R$ 50 de bônus na próxima visita</small></div>
+      </div>
+      <div class="face back">
+        <div class="lux-to"><span>Para</span><b>quem você ama</b></div>
+        <div class="lux-to"><span>De</span><b>você</b></div>
+        <p class="lux-msg">Que a gente se encontre à mesa neste Natal.</p>
+        <div class="lux-foot"><img src="assets/img/nashy-vermelho.png" alt=""><span>Savassi · Lourdes · São Pedro · Contagem</span></div>
+      </div>
     </div>
-    <div class="tag" aria-hidden="true"><svg viewBox="0 0 24 24" class="sprig"><path d="M12 13c-2-4-6-5-9-4 2 1 2 3 1 4 2 1 3 3 1 4 4 0 6-2 7-4z" fill="#2f6b3f"/><path d="M12 13c2-4 6-5 9-4-2 1-2 3-1 4-2 1-3 3-1 4-4 0-6-2-7-4z" fill="#245a33"/><circle cx="10.5" cy="12" r="1.8" fill="#c3132f"/><circle cx="13.5" cy="12" r="1.8" fill="#c3132f"/></svg><span>Para:</span><b>quem você ama</b></div>
+    <p class="lux-hint">Toque no cartão para ver o verso</p>
   </div>
 
   <section class="deal">
@@ -203,6 +211,28 @@ $("#signup").addEventListener("submit", async e => {
 window.addEventListener("pageshow", ev => { if (ev.persisted) { const b = $("#goPay"); b.disabled = false; b.innerHTML = `Ir para o pagamento · <span class="num" id="qTotal">${fmt(value*qty)}</span>`; } });
 
 setQty(1); loadStatus();
+
+// Cartão: inclina com o dedo/mouse e vira ao tocar
+(() => {
+  const c = $("#luxCard"); if (!c) return;
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const move = (x, y) => { const r = c.getBoundingClientRect();
+    const px = Math.min(1, Math.max(0, (x - r.left) / r.width)), py = Math.min(1, Math.max(0, (y - r.top) / r.height));
+    c.style.setProperty("--rx", ((0.5 - py) * 12).toFixed(2) + "deg"); c.style.setProperty("--ry", ((px - 0.5) * 16).toFixed(2) + "deg");
+    c.style.setProperty("--mx", (px * 100).toFixed(1) + "%"); c.style.setProperty("--my", (py * 100).toFixed(1) + "%"); };
+  const reset = () => { c.style.setProperty("--rx","0deg"); c.style.setProperty("--ry","0deg"); };
+  if (!calm) {
+    c.addEventListener("pointermove", e => move(e.clientX, e.clientY));
+    c.addEventListener("pointerleave", reset);
+    window.addEventListener("deviceorientation", e => { if (e.gamma == null) return;
+      c.style.setProperty("--ry", Math.max(-14, Math.min(14, e.gamma / 3)).toFixed(2) + "deg");
+      c.style.setProperty("--rx", Math.max(-10, Math.min(10, (e.beta - 45) / 4)).toFixed(2) + "deg");
+      c.style.setProperty("--mx", (50 + e.gamma).toFixed(1) + "%"); }, { passive: true });
+  }
+  const flip = () => c.classList.toggle("flipped");
+  c.addEventListener("click", flip);
+  c.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); flip(); } });
+})();
 </script>
 </body>
 </html>

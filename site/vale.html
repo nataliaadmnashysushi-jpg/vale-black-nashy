@@ -7,7 +7,7 @@
 <title>Meu vale Nashy</title>
 <link rel="icon" href="assets/img/logo.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Poppins:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Playfair+Display:ital,wght@0,700;1,700&family=Poppins:wght@300;400;500;600&display=swap">
 <link rel="stylesheet" href="assets/style.css">
 <style>
   .gift{text-align:left;position:relative;border-radius:20px;overflow:hidden;background:#0d0809;border:1px solid #3a2a2b}
@@ -46,6 +46,28 @@
   body.natal .foot{border-left-color:var(--gold)}
   body.natal .gift .ribbonv{position:absolute;top:96px;bottom:0;right:34px;width:12px;background:linear-gradient(180deg,var(--red),#b81d2c);opacity:.92}
   @media (max-width:380px){ .gift .value{font-size:44px} .use{grid-template-columns:1fr;justify-items:center;text-align:center} }
+
+  body.xmas{background-color:#fffcf7}
+  body.xmas .gift{background:#fffdf9;border-color:#efe2cf;color:#2b1a14;box-shadow:0 20px 40px -28px #5a061466}
+  body.xmas .gift .msg{color:#3a2a22} body.xmas .gift .msg b{color:#b80f28}
+  body.xmas .lbl{color:#a8822f}
+  body.xmas .gift .value{color:#b80f28}
+  body.xmas .gift .sub{color:#8a7466}
+  body.xmas .perks,body.xmas .perk{border-color:#efe2cf}
+  body.xmas .perk b{color:#2b1a14} body.xmas .perk span{color:#8a7466}
+  body.xmas .foot{color:#5a4a40;border-left-color:#d9b45f} body.xmas .foot b{color:#2b1a14}
+  body.xmas .use .qrbox{border:1px solid #efe2cf}
+  .luxwrap{padding:14px 14px 4px;perspective:1100px}
+  .lux-card.static{animation:none;cursor:default}
+  .luxwrap .lux-card .satin{right:9%}
+  body.xmas .gift .body > div:has(> .value){display:none}
+  .lux-card .logo-plain{display:none;position:relative;width:136px}
+  .lux-card .lux-from{position:relative;margin-top:14px;font-size:12px;color:#f8e6bd}
+  .lux-card .lux-from b{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-size:19px;color:#fff;margin-left:4px}
+  .capturing .lux-card .logo-foil{display:none} .capturing .lux-card .logo-plain{display:block}
+  .capturing .lux-card .foil-text{background:none;color:#ecd394;filter:none}
+  .capturing .lux-card .sheen{display:none}
+  @media (max-width:380px){ .lux-card .foil-text{font-size:36px} }
 </style>
 </head>
 <body>
@@ -85,13 +107,19 @@ const titleCase = s => String(s||"").toLowerCase().replace(/(^|\s)(\S)/g,(m,a,b)
     const semSaldo = Number(v.saldo) <= 0;
     const full = Number(v.saldo) >= 200;
     const natal = v.campanha === "natal";
-    if (natal) { document.body.classList.add("natal"); document.title = "Meu Cartão Presente Nashy"; }
+    if (natal) { document.body.classList.add("xmas"); document.title = "Meu Cartão Presente Nashy"; }
     const libera = v.libera_em ? new Date(v.libera_em).toLocaleString("pt-BR",{timeZone:"America/Sao_Paulo",day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"}).replace(","," às") : "";
     card.innerHTML = `
     <div class="gift" id="gift">
+      ${natal ? `<div class="luxwrap"><div class="lux-card static"><div class="face front"><div class="garland"></div><div class="sheen"></div><div class="satin"><svg class="bowlux" viewBox="0 0 90 70" aria-hidden="true"><defs><linearGradient id="gS" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3cf"/><stop offset=".45" stop-color="#d8b05a"/><stop offset=".7" stop-color="#f6e2a8"/><stop offset="1" stop-color="#b58a35"/></linearGradient></defs><path d="M45 35C32 12 6 8 6 25s26 17 39 10z" fill="url(#gS)"/><path d="M45 35C58 12 84 8 84 25S58 42 45 35z" fill="url(#gS)"/><path d="M40 36l-13 32 10-5 6 7 3-34zM50 36l13 32-10-5-6 7-3-34z" fill="#c89b45"/><ellipse cx="45" cy="35" rx="8" ry="7" fill="#e7c77a"/></svg></div>
+        <div class="foil logo-foil" aria-hidden="true"></div><img class="logo-plain" src="assets/img/nashy-branco.png" alt="Nashy">
+        <div class="lux-label">Cartão Presente · Natal 2026</div>
+        <div class="lux-from">Presente de <b>${esc(titleCase(v.nome))}</b></div>
+        <div class="lux-value"><span class="foil-text">${fmt(v.saldo)}</span><small>${full ? "para usar no Nashy" : "de saldo, de R$ 200,00"}</small></div>
+      </div></div></div>` : `
       <div class="ghero">
         <img class="bgimg" src="assets/img/mesa-posta.jpg" alt="">
-        <div class="shade"></div>${natal ? '<div class="ribbonv"></div>' : ""}
+        <div class="shade"></div>
         <div class="top">
           <img src="assets/img/${natal ? "nashy-branco.png" : "logo-branco.png"}" alt="Nashy Sushi">
           <div class="tag">${natal ? "Cartão Presente<br>Natal Nashy" : "Vale exclusivo<br>Black November"}<i></i></div>
@@ -100,7 +128,7 @@ const titleCase = s => String(s||"").toLowerCase().replace(/(^|\s)(\S)/g,(m,a,b)
           <div class="lbl">${natal ? "Presente de" : "Titular do vale"}</div>
           <div class="name">${esc(titleCase(v.nome))}</div><i></i>
         </div>
-      </div>
+      </div>`}
       <div class="body">
         ${cancelled ? `<span class="pill red" style="align-self:flex-start">${vencido ? "Vale vencido em " + brDate(v.expires_on) : "Vale cancelado"}</span>` : `
         ${semSaldo && v.bonus_usado ? `<p class="msg">Este vale já foi todo usado. Obrigado por aproveitar o ${natal ? "Cartão Presente de Natal" : "Black November"} do Nashy!</p>`
@@ -133,9 +161,10 @@ const titleCase = s => String(s||"").toLowerCase().replace(/(^|\s)(\S)/g,(m,a,b)
     $("#save").hidden = cancelled; $("#how").hidden = cancelled;
     $("#save").onclick = async () => {
       try {
-        const canvas = await html2canvas($("#gift"), { backgroundColor: natal ? "#0c1d15" : "#0d0809", scale: 2, useCORS: true });
-        const a = document.createElement("a"); a.href = canvas.toDataURL("image/png"); a.download = `vale-nashy-${v.code}.png`; a.click();
-      } catch { toast("Não deu para salvar. Tire um print da tela."); }
+        $("#gift").classList.add("capturing");
+        const canvas = await html2canvas($("#gift"), { backgroundColor: natal ? "#fffdf9" : "#0d0809", scale: 2, useCORS: true });
+        const a = document.createElement("a"); a.href = canvas.toDataURL("image/png"); a.download = `vale-nashy-${v.code}.png`; a.click(); $("#gift").classList.remove("capturing");
+      } catch { $("#gift").classList.remove("capturing"); toast("Não deu para salvar. Tire um print da tela."); }
     };
   } catch(e) { console.error(e); card.innerHTML = `<p class="muted" style="text-align:center">${esc(errMsg(e))}</p>`; }
 })();
