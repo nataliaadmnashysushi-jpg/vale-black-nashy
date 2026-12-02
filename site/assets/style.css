@@ -240,3 +240,19 @@ body.xmas .deal .sum2 div+div{background:#fff4e0;color:#6b4a12;border:1px solid 
 body.xmas .deal .sum2 span{font-size:11px;letter-spacing:.12em;text-transform:uppercase;opacity:.85}
 body.xmas .deal .sum2 b{font-size:14px;font-weight:600;line-height:1.3}
 .giftcard .gc-value small{font-size:11px;line-height:1.5;max-width:200px}
+
+/* fotos do Natal */
+body.xmas .feature{position:relative;margin:0;border-radius:22px;overflow:hidden;aspect-ratio:4/5;box-shadow:0 24px 44px -26px #2b1a14aa}
+body.xmas .feature img{width:100%;height:100%;object-fit:cover;object-position:center 60%;display:block}
+body.xmas .feature figcaption{position:absolute;left:0;right:0;bottom:0;padding:70px 20px 20px;color:#fff;
+  background:linear-gradient(180deg,transparent,rgba(12,30,22,.85) 55%);display:flex;flex-direction:column;gap:4px}
+body.xmas .feature figcaption span{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#e9cf8f;font-weight:600}
+body.xmas .feature figcaption b{font-family:"Playfair Display",Georgia,serif;font-size:24px;line-height:1.15}
+body.xmas .feature figcaption em{font-style:normal;font-size:14px;opacity:.9}
+body.xmas .polas{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:6px 4px 0}
+body.xmas .pola{margin:0;background:#fff;padding:8px 8px 0;border-radius:6px;box-shadow:0 14px 28px -16px #2b1a1499}
+body.xmas .pola.l{transform:rotate(-3deg)} body.xmas .pola.r{transform:rotate(3deg);margin-top:18px}
+body.xmas .pola img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;border-radius:3px}
+body.xmas .pola figcaption{font-family:"Playfair Display",Georgia,serif;font-weight:700;font-size:18px;text-align:center;padding:10px 0 12px;color:var(--green)}
+body.xmas .polas .ou{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);z-index:2;width:46px;height:46px;border-radius:50%;
+  background:var(--red);color:#fff;display:grid;place-items:center;font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:700;font-size:17px;box-shadow:0 6px 14px -4px #b3122e88}
