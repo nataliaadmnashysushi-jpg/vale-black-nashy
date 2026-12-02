@@ -394,3 +394,5 @@ body.xmas .redhero{background:
    radial-gradient(40px 40px at 82% 70%,#ffd98a22,transparent 70%),radial-gradient(60px 60px at 10% 85%,#ffd98a1a,transparent 70%),
    radial-gradient(130% 80% at 30% 0%,#d61f37 0%,#b80f28 50%,#8e0a1e 100%)}
 @media (prefers-reduced-motion: reduce){.lux-card,.foil,.lux-card .foil-text,body.xmas .redhero .snow i{animation:none}}
+/* logo do cartão: branco sólido para leitura, com leve sombra */
+.lux-card .logo-foil{background:#fffaf2;animation:none;width:136px;filter:drop-shadow(0 2px 3px #5a061499)}
