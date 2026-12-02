@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
-<title>Painel Vale Black</title>
+<title>Painel dos vales Nashy</title>
 <link rel="icon" href="assets/img/logo.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap">
@@ -15,7 +15,7 @@
   <form class="stack" id="login">
     <img class="brand" src="assets/img/logo.jpg" alt="Nashy Sushi" style="width:140px">
     <span class="eyebrow">Painel</span>
-    <h2>Vale Black November</h2>
+    <h2>Vales Nashy</h2>
     <div class="field"><label for="l-mail">E-mail</label><input id="l-mail" type="email" autocomplete="username" required></div>
     <div class="field"><label for="l-pass">Senha</label><input id="l-pass" type="password" autocomplete="current-password" required></div>
     <p class="err" id="loginErr" hidden></p>
@@ -25,7 +25,7 @@
 
 <main class="view wide" id="app" hidden>
   <div class="toolbar">
-    <div><span class="eyebrow">Painel</span><h2 style="margin-top:4px">Vales Black November</h2></div>
+    <div><span class="eyebrow">Painel</span><h2 style="margin-top:4px">Vales Nashy · Black e Natal</h2></div>
     <div class="acts"><button class="btn sm ghost" type="button" id="refresh">Atualizar</button><button class="btn sm ghost" type="button" id="logout">Sair</button></div>
   </div>
   <div class="kpis" id="kpis"></div>
@@ -50,7 +50,15 @@
 const S = { tab:"pend", orders:[], vouchers:[], uses:[], settings:null };
 const dt = iso => new Date(iso).toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"});
 const dtY = iso => new Date(iso).toLocaleString("pt-BR",{timeZone:"America/Sao_Paulo",day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"});
-const statusPill = s => ({pendente:'<span class="pill warn">Aguardando Pix</span>',aprovado:'<span class="pill ok">Aprovado</span>',recusado:'<span class="pill red">Pix não encontrado</span>',cancelado:'<span class="pill mute">Cancelado</span>'}[s]);
+const statusPill = o => o.status === "pendente" && o.canal === "online"
+  ? (o.superseded || Date.now() - new Date(o.created_at) > 3600e3 ? '<span class="pill mute">Não pago</span>' : '<span class="pill warn">Pagando no site</span>')
+  : ({pendente:'<span class="pill warn">Aguardando Pix</span>',aprovado:'<span class="pill ok">Aprovado</span>',recusado:'<span class="pill red">Pix não encontrado</span>',cancelado:'<span class="pill mute">Cancelado</span>'}[o.status]);
+const METHOD = { pix:"Pix (site)", credit_card:"Cartão (site)", pix_manual:"Pix manual", manual:"Aprovado à mão" };
+const payInfo = o => o.canal === "online"
+  ? `${METHOD[o.pay_method] || "Site"}${o.installments > 1 ? ` · ${o.installments}x` : ""}${o.teste ? ' <span class="pill mute">Teste</span>' : ""}`
+  : "WhatsApp / Pix manual";
+const orderValue = o => o.total_cents != null ? o.total_cents / 100 : o.qty * Number(S.settings.vale_value);
+const campLabel = c => c === "natal" ? '<span class="pill ok">Natal</span>' : '<span class="pill mute">Black</span>';
 const siteUrl = () => (S.settings?.site_url || location.origin + location.pathname.replace(/painel\.html$/,"")).replace(/\/?$/,"/");
 
 async function boot(){
@@ -82,15 +90,19 @@ async function load(){
 
 function renderKpis(){
   const today = new Date().toLocaleDateString("en-CA",{timeZone:"America/Sao_Paulo"});
-  const approved = S.orders.filter(o=>o.status==="aprovado");
-  const cash = approved.reduce((a,o)=>a+o.qty*Number(S.settings.vale_value),0);
-  const usedToday = S.orders.filter(o=>o.sale_day===today && (o.status==="aprovado" || (o.status==="pendente" && Date.now()-new Date(o.created_at) < 3*3600e3))).reduce((a,o)=>a+o.qty,0);
-  const pend = S.orders.filter(o=>o.status==="pendente");
+  const approved = S.orders.filter(o=>o.status==="aprovado" && !o.teste);
+  const cash = approved.reduce((a,o)=>a+orderValue(o),0);
+  const online = approved.filter(o=>o.canal==="online");
+  const alerts = S.orders.filter(o=>o.alerta).length;
+  const testIds = new Set(S.orders.filter(o=>o.teste).map(o=>o.id));
+  const usedToday = S.orders.filter(o=>!o.teste && o.sale_day===today && (o.status==="aprovado" || (o.status==="pendente" && !o.superseded && Date.now()-new Date(o.created_at) < (o.canal==="online" ? (S.settings.online_hold_minutes||60)*60e3 : 3*3600e3)))).reduce((a,o)=>a+o.qty,0);
+  const pend = S.orders.filter(o=>o.status==="pendente" && o.canal!=="online");
   $("#kpis").innerHTML = [
-    ["Vales aprovados", S.vouchers.filter(v=>v.status==="ativo").length],
-    ["Caixa aprovado", fmt(cash)],
+    ["Vales ativos", S.vouchers.filter(v=>v.status==="ativo" && !testIds.has(v.order_id)).length],
+    [`Caixa aprovado · site ${fmt(online.reduce((a,o)=>a+orderValue(o),0))}`, fmt(cash)],
     [`Aguardando Pix · ${fmt(pend.reduce((a,o)=>a+o.qty*200,0))}`, pend.length],
-    ["Lote de hoje", `${usedToday} de ${S.settings.daily_limit}`]
+    ["Lote de hoje", `${usedToday} de ${S.settings.daily_limit}`],
+    ...(alerts ? [["Alertas de pagamento", `<span class="red">${alerts}</span>`]] : [])
   ].map(([l,v])=>`<div class="kpi"><b class="num">${v}</b><span>${l}</span></div>`).join("");
 }
 
@@ -100,11 +112,11 @@ $("#search").addEventListener("input", render);
 const match = (...vals) => { const q=$("#search").value.trim().toLowerCase(); return !q || vals.some(v=>String(v??"").toLowerCase().includes(q)); };
 
 function orderRows(list, actions){
-  return `<div class="tablewrap"><table><thead><tr><th>Pedido</th><th>Cliente</th><th>Vales</th><th>Valor do Pix</th><th>Status</th><th>Ações</th></tr></thead><tbody>${
+  return `<div class="tablewrap"><table><thead><tr><th>Pedido</th><th>Cliente</th><th>Vales</th><th>Valor</th><th>Status</th><th>Ações</th></tr></thead><tbody>${
     list.length ? list.map(o=>`<tr><td class="num">#${o.id}<div class="muted tiny">${dt(o.created_at)}</div></td>
       <td>${esc(o.nome)}<div class="muted tiny num">${fmtPhone(o.telefone)} · ${esc(o.unidade_pref)} · aniv. ${esc(o.aniversario)}</div></td>
-      <td class="num">${o.qty}</td><td class="num">${fmt(o.qty*Number(S.settings.vale_value))}<div class="muted tiny">id NSHPED${o.id}</div></td>
-      <td>${statusPill(o.status)}${o.note?`<div class="muted tiny">${esc(o.note)}</div>`:""}</td>
+      <td class="num">${o.qty} ${campLabel(o.campanha)}</td><td class="num">${fmt(orderValue(o))}<div class="muted tiny">${payInfo(o)}</div><div class="muted tiny">id NSHPED${o.id}</div></td>
+      <td>${statusPill(o)}${o.note?`<div class="muted tiny">${esc(o.note)}</div>`:""}${o.alerta?`<div class="tiny" style="color:#ff8a92;max-width:260px">⚠ ${esc(o.alerta)}</div>`:""}</td>
       <td><div class="acts">${actions(o)}</div></td></tr>`).join("")
     : `<tr><td colspan="6" class="muted">Nada por aqui.</td></tr>`}</tbody></table></div>`;
 }
@@ -113,14 +125,17 @@ function render(){
   const c = $("#content"); $("#search").hidden = $("#export").hidden = S.tab === "config";
   $("#zip").hidden = S.tab !== "orders";
   if (S.tab === "pend") {
-    const list = S.orders.filter(o=>o.status==="pendente" && match(o.id,o.nome,o.telefone)).reverse();
-    c.innerHTML = `<p class="muted small">Do mais antigo para o mais novo. Confira com o financeiro e aprove só o que caiu na conta.</p>` +
+    const list = S.orders.filter(o=>o.status==="pendente" && o.canal!=="online" && match(o.id,o.nome,o.telefone)).reverse();
+    const alertas = S.orders.filter(o=>o.alerta && match(o.id,o.nome,o.telefone));
+    c.innerHTML = (alertas.length ? `<div class="card stack" style="border-color:var(--red)"><b style="font-weight:500">Alertas de pagamento</b>${alertas.map(o=>`<p class="small">#${o.id} · ${esc(o.nome)}: ${esc(o.alerta)}</p>`).join("")}<p class="muted tiny">Confira cada caso no app da InfinitePay. Depois de resolver, apague o alerta em Todos os pedidos.</p></div>` : "") +
+      `<p class="muted small">Pedidos do Pix manual (WhatsApp). As compras feitas no site são aprovadas sozinhas, depois que a InfinitePay confirma o pagamento. Do mais antigo para o mais novo: aprove só o que caiu na conta.</p>` +
       orderRows(list, o=>`<button class="btn sm ok" data-approve="${o.id}">Pix confirmado: aprovar</button><button class="btn sm ghost" data-reject="${o.id}">Pix não encontrado</button>`);
   }
   if (S.tab === "orders") {
     const list = S.orders.filter(o=>match(o.id,o.nome,o.telefone,o.status));
-    c.innerHTML = orderRows(list, o=> o.status==="aprovado" ? `${o.receipt_path ? `<button class="btn sm ghost" data-receipt="${o.id}">Ver comprovante</button>` : `<button class="btn sm" data-attach="${o.id}">Anexar comprovante</button>`}<button class="btn sm ghost" data-resend="${o.id}">Reenviar vale</button><button class="btn sm ghost" data-cancel="${o.id}">Cancelar (desistência)</button>`
-      : ["pendente","recusado"].includes(o.status) ? `<button class="btn sm ok" data-approve="${o.id}">Aprovar</button>` : "");
+    c.innerHTML = orderRows(list, o=> (o.status==="aprovado" ? `${o.receipt_url ? `<a class="btn sm ghost" href="${esc(o.receipt_url)}" target="_blank" rel="noopener">Comprovante InfinitePay</a>` : o.receipt_path ? `<button class="btn sm ghost" data-receipt="${o.id}">Ver comprovante</button>` : `<button class="btn sm" data-attach="${o.id}">Anexar comprovante</button>`}<button class="btn sm ghost" data-resend="${o.id}">Reenviar vale</button><button class="btn sm ghost" data-cancel="${o.id}">Cancelar (desistência)</button>`
+      : ["pendente","recusado"].includes(o.status) ? `${o.canal==="online" ? `<button class="btn sm ghost" data-verify="${o.id}">Conferir pagamento</button>` : ""}<button class="btn sm ok" data-approve="${o.id}">Aprovar à mão</button>` : "")
+      + (o.alerta ? `<button class="btn sm ghost" data-clearalert="${o.id}">Apagar alerta</button>` : ""));
   }
   if (S.tab === "vouchers") {
     const list = S.vouchers.filter(v=>match(v.code,v.nome,v.telefone));
@@ -129,7 +144,7 @@ function render(){
         <td>${esc(v.nome)}<div class="muted tiny num">${fmtPhone(v.telefone)}</div></td><td class="num">${fmt(v.saldo)}</td>
         <td>${v.cortesia_item?`<span class="pill mute">${esc(v.cortesia_item)}</span>`:'<span class="pill ok">Livre</span>'}</td>
         <td>${v.bonus_day?`<span class="pill mute">Usado ${brDate(v.bonus_day).slice(0,5)}</span>`:'<span class="pill ok">Livre</span>'}</td>
-        <td class="num">${brDate(v.expires_on)}</td><td class="num">#${v.order_id}</td></tr>`).join("") || '<tr><td colspan="7" class="muted">Nenhum vale ainda.</td></tr>'}</tbody></table></div>`;
+        <td class="num">${brDate(v.expires_on)}${v.usable_from && new Date(v.usable_from) > new Date() ? `<div class="pill warn">Libera ${dt(v.usable_from)}</div>` : ""}</td><td class="num">#${v.order_id} ${campLabel(v.campanha)}</td></tr>`).join("") || '<tr><td colspan="7" class="muted">Nenhum vale ainda.</td></tr>'}</tbody></table></div>`;
   }
   if (S.tab === "uses") {
     const list = S.uses.filter(u=>match(u.vouchers?.code,u.vouchers?.nome,u.unit,u.atendente,u.comanda));
@@ -144,28 +159,37 @@ function render(){
     const list = S.vouchers.filter(v=>v.status==="ativo" && (Number(v.saldo)>0 || !v.bonus_day) && days(v.expires_on) >= 0 && days(v.expires_on) <= 30 && match(v.code,v.nome));
     c.innerHTML = `<p class="muted small">Vales que vencem nos próximos 30 dias e ainda têm saldo ou bônus.</p><div class="tablewrap"><table><thead><tr><th>Código</th><th>Cliente</th><th>Falta usar</th><th>Vence</th><th></th></tr></thead><tbody>${
       list.map(v=>{ const falta=[Number(v.saldo)>0?fmt(v.saldo)+" de saldo":"", !v.bonus_day?"bônus de R$ 50":""].filter(Boolean).join(" e ");
-        const msg=`Oi, ${v.nome.split(" ")[0]}! Passando para lembrar que o seu Vale Black Nashy (${v.code}) vence em ${brDate(v.expires_on)}. Ainda tem ${falta} para usar. Quando vem nos visitar?`;
+        const msg=`Oi, ${v.nome.split(" ")[0]}! Passando para lembrar que o seu ${v.campanha==="natal"?"Cartão Presente de Natal Nashy":"Vale Black Nashy"} (${v.code}) vence em ${brDate(v.expires_on)}. Ainda tem ${falta} para usar. Quando vem nos visitar?`;
         return `<tr><td class="num">${esc(v.code)}</td><td>${esc(v.nome)}</td><td>${esc(falta)}</td><td class="num">${brDate(v.expires_on)} <span class="pill ${days(v.expires_on)<=7?"red":"warn"}">${days(v.expires_on)} dias</span></td>
         <td><a class="btn sm" target="_blank" rel="noopener" href="https://wa.me/${waNumber(v.telefone)}?text=${encodeURIComponent(msg)}">Lembrar no WhatsApp</a></td></tr>`; }).join("") || '<tr><td colspan="5" class="muted">Nenhum vale vencendo nos próximos 30 dias.</td></tr>'}</tbody></table></div>`;
   }
   if (S.tab === "config") {
     const s = S.settings;
     c.innerHTML = `<form id="cfg" class="stack" style="max-width:520px">
+      <div class="field"><label for="s-camp">Campanha à venda no site</label><select id="s-camp" class="input"><option value="natal" ${s.campanha==="natal"?"selected":""}>Cartão Presente de Natal</option><option value="black" ${s.campanha==="black"?"selected":""}>Vale Black</option></select><span class="muted tiny">Os vales já vendidos continuam com o visual da campanha em que foram comprados.</span></div>
       <div class="field"><label for="s-limit">Vales por dia (lote diário)</label><input id="s-limit" type="number" min="1" value="${s.daily_limit}"></div>
+      <div class="field"><label for="s-hold">Carência do cartão de crédito (horas até o vale poder ser usado)</label><input id="s-hold" type="number" min="0" max="168" value="${s.card_hold_hours ?? 24}"><span class="muted tiny">Protege contra compra com cartão clonado: quem rouba um cartão costuma usar o vale no mesmo dia. 0 = libera na hora. No Pix, sempre na hora.</span></div>
+      <div class="field"><label for="s-maxtel">Máximo de vales por WhatsApp por dia</label><input id="s-maxtel" type="number" min="1" max="40" value="${s.max_vales_tel_dia ?? 8}"></div>
       <div class="row" style="gap:10px"><div class="field" style="flex:1"><label for="s-start">Início das vendas</label><input id="s-start" type="date" value="${s.sales_start}"></div>
         <div class="field" style="flex:1"><label for="s-end">Fim das vendas</label><input id="s-end" type="date" value="${s.sales_end}"></div></div>
+      <span class="eyebrow" style="margin-top:8px">Pix manual (vendas pelo WhatsApp)</span>
       <div class="field"><label for="s-key">Chave Pix</label><input id="s-key" value="${esc(s.pix_key)}"><span class="muted tiny">Celular: +55 com DDD, sem espaços (ex.: +5531987654321). CPF ou CNPJ: só números. E-mail: tudo minúsculo. Chave aleatória: cole igual ao banco.</span></div>
       <div class="field"><label for="s-name">Nome do titular do Pix</label><input id="s-name" value="${esc(s.pix_name)}"></div>
       <div class="field"><label for="s-city">Cidade do titular</label><input id="s-city" value="${esc(s.pix_city)}"></div>
       <div class="field"><label for="s-wa">WhatsApp que recebe os comprovantes (com 55 e DDD)</label><input id="s-wa" value="${esc(s.whatsapp)}"></div>
       <div class="field"><label for="s-url">Endereço do site (para os links dos vales)</label><input id="s-url" placeholder="${esc(location.origin)}/" value="${esc(s.site_url)}"></div>
       <button class="btn" type="submit">Salvar configurações</button></form>
+      <section class="stack" style="max-width:520px;margin-top:28px"><span class="eyebrow">Pagamento online (InfinitePay)</span>
+        <div id="saude" class="muted small">Carregando…</div>
+        <p class="muted small">Compra de teste: abre o pagamento real de R$ 1,00 e gera um vale de teste de R$ 1,00. Use para conferir o Pix e o cartão de ponta a ponta. Depois, cancele o pedido de teste e faça o estorno no app da InfinitePay se quiser.</p>
+        <button class="btn sm" type="button" id="testbuy" style="align-self:flex-start">Fazer compra de teste (R$ 1,00)</button></section>
       <section class="stack" style="max-width:520px;margin-top:28px"><span class="eyebrow">Cópias automáticas</span>
         <p class="muted small">Todo dia, às 5h, o sistema guarda sozinho uma cópia de todos os pedidos, vales e usos, fora do banco principal. As cópias ficam guardadas por 6 meses.</p>
         <div id="copias" class="muted small">Carregando…</div></section>`;
-    loadCopias();
+    loadCopias(); loadSaude();
+    $("#testbuy").onclick = testBuy;
     $("#cfg").addEventListener("submit", async e => { e.preventDefault();
-      const { error } = await sb.from("settings").update({ daily_limit:+$("#s-limit").value, sales_start:$("#s-start").value, sales_end:$("#s-end").value,
+      const { error } = await sb.from("settings").update({ campanha:$("#s-camp").value, card_hold_hours:Math.max(0,+$("#s-hold").value||0), max_vales_tel_dia:Math.max(1,+$("#s-maxtel").value||8), daily_limit:+$("#s-limit").value, sales_start:$("#s-start").value, sales_end:$("#s-end").value,
         pix_key:$("#s-key").value.trim(), pix_name:$("#s-name").value.trim(), pix_city:$("#s-city").value.trim(), whatsapp:$("#s-wa").value.replace(/\D/g,""), site_url:$("#s-url").value.trim() }).eq("id",1);
       if (error) return toast(errMsg(error)); toast("Configurações salvas."); load(); });
   }
@@ -199,13 +223,14 @@ async function loadCopias(){
   } catch { box.textContent = "Não foi possível ver as cópias agora."; }
 }
 
-function voucherMessage(nome, vales){
+function voucherMessage(nome, vales, camp){
   const first = nome.split(" ")[0];
   const links = vales.map(v=>`${v.code}: ${siteUrl()}vale.html?t=${v.token}`).join("\n");
-  return `Oi, ${first}! Seu vale exclusivo Black November do Nashy está aprovado.\n\nToque no link para abrir o seu cartão virtual:\n${links}\n\nMostre o cartão no caixa. Na mesma conta em que usar o vale, escolha a sua cortesia: qualquer drink ou sobremesa do cardápio. O bônus de R$ 50 fica para outra visita, de segunda a quinta, exceto feriados. Validade de 12 meses.\n\nTe esperamos!`;
+  if (camp === "natal") return `Oi, ${first}! Seu Cartão Presente de Natal do Nashy está pronto.\n\nToque no link para abrir o cartão virtual (é ele que você envia para quem vai presentear):\n${links}\n\nMostre o cartão no caixa. Na mesma conta em que usar o vale, peça a cortesia: 1 drink ou 1 sobremesa do cardápio. O bônus de R$ 50 fica para outra visita, de segunda a quinta, exceto feriados. Validade de 12 meses.\n\nFeliz Natal!`;
+  return `Oi, ${first}! Seu vale exclusivo Black November do Nashy está aprovado.\n\nToque no link para abrir o seu cartão virtual:\n${links}\n\nMostre o cartão no caixa. Na mesma conta em que usar o vale, escolha a sua cortesia: 1 drink ou 1 sobremesa do cardápio. O bônus de R$ 50 fica para outra visita, de segunda a quinta, exceto feriados. Validade de 12 meses.\n\nTe esperamos!`;
 }
 function sendModal(o, vales){
-  const msg = voucherMessage(o.nome, vales);
+  const msg = voucherMessage(o.nome, vales, o.campanha);
   $("#modal").innerHTML = `<div class="modal"><div class="card stack"><div class="row"><b style="font-weight:500">Vale(s) do pedido #${o.id}</b><span class="pill ok">Aprovado</span></div>
     <p class="muted small" style="white-space:pre-wrap">${esc(msg)}</p>
     <a class="btn" target="_blank" rel="noopener" href="https://wa.me/${waNumber(o.telefone)}?text=${encodeURIComponent(msg)}">Enviar no WhatsApp</a>
@@ -222,7 +247,7 @@ function ask(text, okLabel, onOk, withNote){
 
 $("#content").addEventListener("click", async e => {
   const b = e.target.closest("button"); if (!b) return;
-  const id = Number(b.dataset.approve || b.dataset.attach || b.dataset.receipt || b.dataset.reject || b.dataset.cancel || b.dataset.resend || b.dataset.undo);
+  const id = Number(b.dataset.approve || b.dataset.attach || b.dataset.receipt || b.dataset.reject || b.dataset.cancel || b.dataset.resend || b.dataset.undo || b.dataset.verify || b.dataset.clearalert);
   const o = S.orders.find(x=>x.id===id);
   if (b.dataset.approve) receiptModal(o, true);
   if (b.dataset.attach) receiptModal(o, false);
@@ -230,6 +255,8 @@ $("#content").addEventListener("click", async e => {
   if (b.dataset.reject) ask(`Marcar o pedido #${id} como Pix não encontrado? O vale volta para o lote. Se o Pix aparecer depois, você ainda pode aprovar pela aba Todos os pedidos.`, "Marcar", n => rpc("reject_order", { p_id:id, p_note:n }), true);
   if (b.dataset.cancel) ask(`Cancelar o pedido #${id} de ${o.nome}? Os vales ficam bloqueados. Combine a devolução do Pix com o financeiro.`, "Cancelar pedido", n => rpc("cancel_order", { p_id:id, p_note:n }), true);
   if (b.dataset.resend) sendModal(o, S.vouchers.filter(v=>v.order_id===id && v.status==="ativo"));
+  if (b.dataset.verify) verifyModal(o);
+  if (b.dataset.clearalert) ask(`Apagar o alerta do pedido #${id}? Faça isso só depois de resolver o caso na InfinitePay.`, "Apagar alerta", () => rpc("clear_alert", { p_id:id }));
   if (b.dataset.undo) ask("Desfazer este uso? O saldo, a cortesia ou o bônus voltam para o vale.", "Desfazer", () => rpc("undo_redemption", { p_id:id }));
 });
 
@@ -257,7 +284,7 @@ async function uploadReceipt(o, file){
 function receiptModal(o, approving){
   $("#modal").innerHTML = `<div class="modal"><div class="card stack">
     <b style="font-weight:500">${approving ? `Aprovar o pedido #${o.id} de ${esc(o.nome)}` : `Comprovante do pedido #${o.id}`}</b>
-    ${approving ? `<p class="muted small">Confirme que o Pix de ${fmt(o.qty*Number(S.settings.vale_value))} caiu na conta e anexe o comprovante.</p>` : ""}
+    ${approving ? `<p class="muted small">Confirme que o pagamento de ${fmt(orderValue(o))} caiu na conta e anexe o comprovante.</p>` : ""}
     <div class="field"><label for="rc">Comprovante do Pix (foto, print ou PDF)</label><input id="rc" type="file" accept="image/*,application/pdf" class="input"></div>
     <div class="row" style="justify-content:flex-start"><button class="btn" type="button" id="ok" disabled>${approving ? "Aprovar e gerar vale" : "Salvar comprovante"}</button><button class="btn ghost" type="button" id="no">Voltar</button></div></div></div>`;
   $("#rc").onchange = () => { $("#ok").disabled = !$("#rc").files.length; };
@@ -303,9 +330,54 @@ $("#export").onclick = () => {
   if (S.tab === "vouchers" || S.tab === "remind") return downloadCSV(`vales-${d}.csv`, [["Código","Cliente","Telefone","Saldo","Cortesia","Bônus usado","Validade","Status","Pedido"],
     ...S.vouchers.map(v=>[v.code,v.nome,v.telefone,String(v.saldo).replace(".",","),v.cortesia_item,v.bonus_day||"",v.expires_on,v.status,v.order_id])]);
   const list = S.tab === "pend" ? S.orders.filter(o=>o.status==="pendente") : S.orders;
-  downloadCSV(`pedidos-${d}.csv`, [["Pedido","Identificador Pix","Data","Cliente","Telefone","Aniversário","Unidade","Vales","Valor","Status","Novidades","Comprovante"],
-    ...list.map(o=>[o.id,"NSHPED"+o.id,dtY(o.created_at),o.nome,o.telefone,o.aniversario,o.unidade_pref,o.qty,String(o.qty*200).replace(".",","),o.status,o.optin?"sim":"não",o.receipt_path?"sim":"não"])]);
+  downloadCSV(`pedidos-${d}.csv`, [["Pedido","Identificador","Data","Cliente","Telefone","Aniversário","Unidade","Vales","Valor","Status","Campanha","Canal","Pagamento","Parcelas","Transação InfinitePay","Teste","Alerta","Novidades","Comprovante"],
+    ...list.map(o=>[o.id,"NSHPED"+o.id,dtY(o.created_at),o.nome,o.telefone,o.aniversario,o.unidade_pref,o.qty,String(orderValue(o)).replace(".",","),o.status,o.campanha,o.canal,METHOD[o.pay_method]||o.pay_method||"",o.installments||"",o.transaction_nsu||"",o.teste?"sim":"",o.alerta||"",o.optin?"sim":"não",(o.receipt_path||o.receipt_url)?"sim":"não"])]);
 };
+
+// ---------- Pagamento online ----------
+async function authFetch(url, opts = {}){
+  const { data:{ session } } = await sb.auth.getSession();
+  return fetch(url, { ...opts, headers: { ...(opts.headers||{}), "Content-Type":"application/json", Authorization: "Bearer " + (session?.access_token || "") } });
+}
+async function loadSaude(){
+  const box = $("#saude"); if (!box) return;
+  try {
+    const r = await authFetch("/.netlify/functions/saude"); const d = await r.json();
+    if (!r.ok) { box.textContent = "Não foi possível conferir agora (" + r.status + ")."; return; }
+    const line = (ok, txt) => `<p>${ok ? '<span class="pill ok">OK</span>' : '<span class="pill red">Falta</span>'} ${txt}</p>`;
+    box.innerHTML = line(true, `InfiniteTag: <b>$${esc(d.infinitetag)}</b>`) +
+      line(d.chave_banco, d.chave_banco ? "Chave secreta do banco na Netlify" : "Chave secreta do banco na Netlify (SUPABASE_SECRET_KEY): sem ela o site não cria pedidos") +
+      line(d.chave_infinitepay, d.chave_infinitepay ? "Chave de API da InfinitePay: link de pagamento único, que vence em 1 hora" : "Chave de API da InfinitePay (recomendada): sem ela o pagamento funciona, mas o link não vence e o parcelamento segue o padrão da conta");
+  } catch { box.textContent = "Não foi possível conferir agora."; }
+}
+async function testBuy(){
+  const b = $("#testbuy"); b.disabled = true; b.textContent = "Abrindo…";
+  try {
+    const r = await authFetch("/.netlify/functions/pagar", { method:"POST", body: JSON.stringify({ teste:true, nome:"Teste Painel Nashy", tel:"31900000000", aniv:"01/01", unid:"Savassi", qty:1, lgpd:true }) });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok || !d.url) throw new Error(d.erro || ("Erro " + r.status));
+    try { localStorage.setItem("nashy_pedido", JSON.stringify({ p:d.id, k:d.k, t:Date.now() })); } catch {}
+    location.href = d.url;
+  } catch(e) { toast("Não abriu: " + e.message); b.disabled = false; b.textContent = "Fazer compra de teste (R$ 1,00)"; }
+}
+function verifyModal(o){
+  $("#modal").innerHTML = `<div class="modal"><div class="card stack">
+    <b style="font-weight:500">Conferir pagamento do pedido #${o.id}</b>
+    <p class="muted small">Use se o cliente pagou e o vale não saiu. No app da InfinitePay, abra a venda e copie o número da transação (NSU) e o código da fatura (slug). O sistema pergunta direto à InfinitePay e só gera o vale se ela confirmar o pagamento de ${fmt(orderValue(o))}.</p>
+    <div class="field"><label for="vf-nsu">Número da transação (transaction_nsu)</label><input id="vf-nsu"></div>
+    <div class="field"><label for="vf-slug">Código da fatura (slug)</label><input id="vf-slug"></div>
+    <div class="row" style="justify-content:flex-start"><button class="btn" type="button" id="ok">Conferir</button><button class="btn ghost" type="button" id="no">Voltar</button></div></div></div>`;
+  $("#no").onclick = () => { $("#modal").innerHTML = ""; };
+  $("#ok").onclick = async () => {
+    $("#ok").disabled = true;
+    try {
+      const r = await authFetch("/.netlify/functions/saude", { method:"POST", body: JSON.stringify({ id:o.id, transaction_nsu:$("#vf-nsu").value.trim(), slug:$("#vf-slug").value.trim() }) });
+      const d = await r.json();
+      if (d.ok) { toast("Pagamento confirmado. Vale gerado."); $("#modal").innerHTML = ""; await load(); const fresh = S.orders.find(x=>x.id===o.id); sendModal(fresh || o, S.vouchers.filter(v=>v.order_id===o.id && v.status==="ativo")); }
+      else { toast(d.motivo === "NAO_PAGO" ? "A InfinitePay não confirmou esse pagamento para este pedido." : "Não confirmado: " + (d.motivo || d.erro)); $("#ok").disabled = false; load(); }
+    } catch(e) { toast(errMsg(e)); $("#ok").disabled = false; }
+  };
+}
 boot();
 </script>
 </body>

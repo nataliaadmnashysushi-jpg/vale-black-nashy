@@ -34,3 +34,19 @@ export function toCSV(rows) {
 }
 
 export const todayBR = () => new Date(Date.now() - 3 * 3600e3).toISOString().slice(0, 10);
+
+// Confere se quem chamou é a administradora logada no painel
+export async function isAdmin(req, f = fetch) {
+  const token = (req.headers.get("authorization") || "").replace(/^Bearer\s+/i, "");
+  if (!token) return false;
+  const u = await f(`${SB_URL}/auth/v1/user`, { headers: { apikey: SB_PUB, Authorization: `Bearer ${token}` } });
+  if (!u.ok) return false;
+  const { id } = await u.json();
+  if (!/^[0-9a-f-]{36}$/i.test(String(id || ""))) return false;
+  const p = await f(`${SB_URL}/rest/v1/profiles?user_id=eq.${encodeURIComponent(id)}&select=role`, {
+    headers: adminHeaders(secret()),
+  });
+  if (!p.ok) return false;
+  const rows = await p.json();
+  return rows[0]?.role === "admin";
+}

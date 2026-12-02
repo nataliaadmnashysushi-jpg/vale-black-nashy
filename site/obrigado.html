@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Seu Cartão Presente Nashy</title>
+<meta name="theme-color" content="#0a1912">
+<link rel="icon" href="assets/img/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  .spin{width:34px;height:34px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--gold);animation:r 1s linear infinite;margin:0 auto}
+  @keyframes r{to{transform:rotate(360deg)}}
+  .vlink{display:flex;justify-content:space-between;align-items:center;gap:12px}
+  .vlink .code{font-size:18px;letter-spacing:.1em;font-weight:500}
+</style>
+</head>
+<body class="natal">
+<main class="view">
+  <section class="hero">
+    <div class="stars" aria-hidden="true"></div>
+    <img class="brand" src="assets/img/logo.jpg" alt="Nashy Sushi" style="width:150px">
+    <span class="ribbon">Cartão Presente de Natal</span>
+  </section>
+  <div id="box" class="stack" aria-live="polite">
+    <div class="spin" aria-hidden="true"></div>
+    <p class="muted" style="text-align:center">Conferindo o seu pagamento…</p>
+  </div>
+</main>
+<script src="assets/vendor/supabase-2.117.3.js"></script>
+<script src="assets/config.js"></script>
+<script src="assets/common.js"></script>
+<script>
+const q = new URLSearchParams(location.search);
+let saved = null; try { saved = JSON.parse(localStorage.getItem("nashy_pedido") || "null"); } catch {}
+const P = q.get("p") || saved?.p, K = q.get("k") || saved?.k;
+const extra = ["transaction_nsu","slug","receipt_url"].filter(n => q.get(n)).map(n => `&${n}=${encodeURIComponent(q.get(n))}`).join("");
+const box = $("#box"); let tries = 0, waText = "";
+
+const when = iso => new Date(iso).toLocaleString("pt-BR",{ timeZone:"America/Sao_Paulo", day:"2-digit", month:"2-digit", hour:"2-digit", minute:"2-digit" }).replace(",", " às");
+
+function renderPaid(o){
+  const base = location.origin + "/";
+  const links = o.vales.map(v => ({ ...v, url: `${base}vale.html?t=${v.token}` }));
+  const hold = links.find(v => v.usable_from && new Date(v.usable_from) > new Date());
+  waText = `Meu Cartão Presente de Natal Nashy:\n` + links.map(v => `${v.code}: ${v.url}`).join("\n");
+  box.innerHTML = `
+    <div class="stack" style="text-align:center;gap:10px">
+      <h1 style="font-size:30px">Pagamento confirmado!</h1>
+      <p>${esc(o.nome)}, ${links.length > 1 ? `seus ${links.length} Cartões Presente estão prontos` : "seu Cartão Presente está pronto"}.</p>
+    </div>
+    ${hold ? `<p class="note">Pago no cartão de crédito: libera para uso no restaurante em <b>${when(hold.usable_from)}</b>. Já pode guardar e enviar o link.</p>` : ""}
+    <div class="giftbox stack">
+      ${links.map((v,i) => `<div class="vlink"><div><div class="muted tiny">Cartão ${i+1}</div><div class="code num">${esc(v.code)}</div></div>
+        <a class="btn sm" href="${esc(v.url)}" target="_blank" rel="noopener">Abrir</a></div>`).join("")}
+    </div>
+    <a class="btn" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(waText)}">Enviar ${links.length > 1 ? "os links" : "o link"} no WhatsApp</a>
+    <button class="btn ghost" type="button" id="cp">Copiar ${links.length > 1 ? "os links" : "o link"}</button>
+    <ul class="list small">
+      <li><span>Guarde o link: é nele que fica o QR code e o saldo, que atualiza a cada uso.</span></li>
+      <li><span>Vai presentear? Envie o link só para quem vai receber. Quem apresentar o código no caixa usa o vale.</span></li>
+      <li><span>Na conta em que usar o vale, peça 1 drink ou 1 sobremesa por nossa conta.</span></li>
+    </ul>`;
+  $("#cp").onclick = () => copyText(waText, "Links copiados.");
+  try { localStorage.removeItem("nashy_pedido"); } catch {}
+}
+
+function renderWaiting(o){
+  box.innerHTML = `
+    <div class="spin" aria-hidden="true"></div>
+    <p style="text-align:center">Aguardando a confirmação do pagamento.</p>
+    <p class="muted small" style="text-align:center">No Pix, a confirmação costuma chegar em segundos. Deixe esta página aberta.</p>
+    ${o.checkout_url ? `<a class="btn ghost" href="${esc(o.checkout_url)}">Ainda não paguei: voltar para o pagamento</a>` : ""}`;
+}
+
+function renderStuck(o){
+  box.innerHTML = `
+    <p style="text-align:center">Ainda não recebemos a confirmação do pagamento.</p>
+    <p class="muted small" style="text-align:center">Se você já pagou, fale com a gente no WhatsApp com o número do pedido <b>#${esc(o?.id ?? P)}</b> que enviamos o seu Cartão Presente.</p>
+    <button class="btn" type="button" id="again">Conferir de novo</button>
+    ${o?.checkout_url ? `<a class="btn ghost" href="${esc(o.checkout_url)}">Ainda não paguei: ir para o pagamento</a>` : ""}`;
+  $("#again").onclick = () => { tries = 0; box.innerHTML = '<div class="spin"></div>'; check(); };
+}
+
+async function check(){
+  if (!P || !K) { box.innerHTML = '<p class="muted" style="text-align:center">Pedido não encontrado. Se você pagou, fale com a gente no WhatsApp.</p>'; return; }
+  tries++;
+  let o = null;
+  try {
+    const r = await fetch(`/.netlify/functions/pedido?p=${encodeURIComponent(P)}&k=${encodeURIComponent(K)}${tries === 1 || tries % 5 === 0 ? extra : ""}`, { cache:"no-store" });
+    o = r.ok ? await r.json() : null;
+    if (r.status === 404 || r.status === 400) { box.innerHTML = '<p class="muted" style="text-align:center">Pedido não encontrado. Se você pagou, fale com a gente no WhatsApp.</p>'; return; }
+  } catch {}
+  if (o?.status === "aprovado" && o.vales?.length) return renderPaid(o);
+  if (o?.status === "cancelado") { box.innerHTML = `<p style="text-align:center">O pedido #${esc(o.id)} foi cancelado. Fale com a gente no WhatsApp.</p>`; return; }
+  if (tries >= 45) return renderStuck(o);
+  if (o) renderWaiting(o);
+  setTimeout(check, tries < 10 ? 2000 : 4000);
+}
+check();
+</script>
+</body>
+</html>
