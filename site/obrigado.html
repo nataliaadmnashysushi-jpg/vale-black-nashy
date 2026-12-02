@@ -56,8 +56,8 @@ function renderPaid(o){
     <button class="btn ghost" type="button" id="cp">Copiar ${links.length > 1 ? "os links" : "o link"}</button>
     <ul class="list small">
       <li><span>Guarde o link: é nele que fica o QR code e o saldo, que atualiza a cada uso.</span></li>
-      <li><span>Vai presentear? Envie o link só para quem vai receber. Quem apresentar o código no caixa usa o vale.</span></li>
-      <li><span>Na conta em que usar o vale, peça 1 drink ou 1 sobremesa por nossa conta.</span></li>
+      <li><span>Vai presentear? Envie o link só para quem vai receber. Quem apresentar o código no caixa usa o saldo.</span></li>
+      <li><span>Cada cartão tem R$ 250 para usar em tudo da comanda: rodízio, drinks, sobremesas e a taxa de serviço. Se sobrar, o saldo fica guardado.</span></li>
     </ul>`;
   $("#cp").onclick = () => copyText(waText, "Links copiados.");
   try { localStorage.removeItem("nashy_pedido"); } catch {}

@@ -467,3 +467,17 @@ body.xmas .varal .pola.picked{box-shadow:0 0 0 3px #e2bd62,0 0 28px 6px #f3c96ba
 body.xmas .polas.varal .ou{background:#fffaf3;color:var(--red)}
 /* cortesia: legenda em branco para leitura melhor sobre o vermelho */
 body.xmas .varal .pola figcaption,body.xmas .varal .pola.picked figcaption{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:#fff;animation:none;font-size:19px;text-shadow:0 1px 2px #5a061488}
+/* Natal R$ 250: total em destaque e pergunta "presente ou uso próprio" */
+body.xmas .deal .sum1{display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;border-radius:14px;padding:14px 16px;color:#fff;
+  background:radial-gradient(120% 100% at 25% 0%,#e3263d 0%,#b80f28 55%,#7d0819 100%);box-shadow:0 12px 24px -14px #7d0819aa}
+body.xmas .deal .sum1 span{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#f3d58e}
+body.xmas .deal .sum1 b{font-family:"Playfair Display",Georgia,serif;font-size:40px;line-height:1.1;
+  background:var(--gold-foil);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:foilmove 7s linear infinite}
+body.xmas .deal .sum1 small{font-size:13px;color:#fbe9e9}
+.flabel{font-size:14px;font-weight:500}
+.seg2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
+.seg2 label{position:relative;display:flex;align-items:center;justify-content:center;text-align:center;min-height:48px;border:1px solid var(--line);border-radius:12px;padding:10px;cursor:pointer;font-size:14px;background:#fff}
+.seg2 input{position:absolute;opacity:0;pointer-events:none}
+.seg2 label:has(input:checked){border-color:var(--red);color:var(--red);font-weight:600;box-shadow:0 0 0 1px var(--red) inset;background:#fff6f6}
+.seg2 label:has(input:focus-visible){outline:2px solid var(--red);outline-offset:2px}
+body.xmas .varal .pola{cursor:default}
