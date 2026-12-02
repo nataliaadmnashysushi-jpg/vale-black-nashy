@@ -9,3 +9,9 @@
     X-Content-Type-Options = "nosniff"
     Strict-Transport-Security = "max-age=31536000"
     Permissions-Policy = "geolocation=(), microphone=(), payment=()"
+
+# O banner pode ser incorporado só no site principal do Nashy (e na versão de teste dele)
+[[headers]]
+  for = "/banner.html"
+  [headers.values]
+    Content-Security-Policy = "frame-ancestors https://nashysushi.com https://www.nashysushi.com https://*.nashysushi.com https://*.nataliaadmnashysushi.workers.dev"
