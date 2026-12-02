@@ -345,3 +345,52 @@ body.xmas .tag b{font-family:"Playfair Display",Georgia,serif;font-style:italic;
 body.xmas .deal{margin-top:24px}
 body.xmas h2.sec::before{content:"✦";color:#d9b45f;font-size:16px;margin-right:8px;vertical-align:middle}
 body.xmas .redhero .topbar span{display:none}
+
+/* ---------- O cartão mais lindo: vermelho com padrão de ondas japonesas (seigaiha), ouro em foil ---------- */
+:root{--gold-foil:linear-gradient(115deg,#9c7124 0%,#e9cf8a 18%,#fff6d8 30%,#d6ad55 46%,#a47a2b 60%,#f2dc9c 78%,#b88d3c 100%)}
+.lux-scene{perspective:1100px;margin-top:-110px;position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:10px}
+.lux-card{position:relative;width:100%;aspect-ratio:1.586/1;border-radius:20px;transform-style:preserve-3d;cursor:pointer;
+  --rx:0deg;--ry:0deg;--mx:30%;--my:20%;transform:rotateX(var(--rx)) rotateY(var(--ry));transition:transform .5s cubic-bezier(.2,.7,.2,1);
+  animation:luxfloat 6s ease-in-out infinite}
+.lux-card.flipped{transform:rotateX(var(--rx)) rotateY(calc(180deg + var(--ry)))}
+@keyframes luxfloat{0%,100%{translate:0 0}50%{translate:0 -6px}}
+.lux-card .face{position:absolute;inset:0;border-radius:20px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
+.lux-card .front{padding:22px 24px;color:#fff;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='20' viewBox='0 0 40 20'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.07' stroke-width='1'%3E%3Cpath d='M0 20a20 20 0 0 1 40 0M6 20a14 14 0 0 1 28 0M12 20a8 8 0 0 1 16 0M-20 10a20 20 0 0 1 40 0M-14 10a14 14 0 0 1 28 0M-8 10a8 8 0 0 1 16 0M20 10a20 20 0 0 1 40 0M26 10a14 14 0 0 1 28 0M32 10a8 8 0 0 1 16 0'/%3E%3C/g%3E%3C/svg%3E") 0 0/40px 20px,radial-gradient(120% 100% at 25% 0%,#e3263d 0%,#b80f28 48%,#7d0819 100%);
+  box-shadow:0 30px 60px -24px #5a0614cc,0 2px 0 #ffffff22 inset,0 0 0 1px #00000022}
+.lux-card .front::before{content:"";position:absolute;inset:10px;border-radius:13px;border:1px solid transparent;
+  background:var(--gold-foil) border-box;-webkit-mask:linear-gradient(#000 0 0) padding-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:.8}
+.lux-card .sheen{position:absolute;inset:0;pointer-events:none;mix-blend-mode:soft-light;
+  background:radial-gradient(60% 70% at var(--mx) var(--my),#ffffffaa 0%,#ffffff22 35%,transparent 60%)}
+.lux-card .satin{position:absolute;top:0;bottom:0;right:22%;width:26px;
+  background:linear-gradient(90deg,#a47a2b,#f3dd9e 30%,#fff7dc 45%,#d7ae57 62%,#a47a2b);box-shadow:0 0 12px #00000040}
+.lux-card .bowlux{position:absolute;top:-6px;left:50%;width:96px;transform:translateX(-50%);filter:drop-shadow(0 4px 6px #0005)}
+.foil{background:var(--gold-foil);background-size:200% 100%;animation:foilmove 7s linear infinite}
+@keyframes foilmove{to{background-position:200% 0}}
+.lux-card .logo-foil{position:relative;width:118px;aspect-ratio:417/129;-webkit-mask:url(img/nashy-branco.png) center/contain no-repeat;mask:url(img/nashy-branco.png) center/contain no-repeat}
+.lux-card .lux-label{position:relative;margin-top:8px;font-size:9.5px;letter-spacing:.3em;text-transform:uppercase;color:#f3dfae}
+.lux-card .lux-value{position:absolute;left:24px;bottom:20px;display:flex;flex-direction:column;gap:4px}
+.lux-card .foil-text{font-family:"Playfair Display",Georgia,serif;font-weight:700;font-size:44px;line-height:1;
+  background:var(--gold-foil);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:foilmove 7s linear infinite;filter:drop-shadow(0 1px 0 #5a061488)}
+.lux-card .lux-value small{font-size:10.5px;line-height:1.5;color:#f8e6bd;max-width:190px}
+.lux-card .back{transform:rotateY(180deg);padding:24px;display:flex;flex-direction:column;gap:10px;color:#2b1a14;
+  background:linear-gradient(160deg,#fffdf8,#f6ecdd);border:1px solid #ead9bf;box-shadow:0 30px 60px -24px #5a061488}
+.lux-card .back::before{content:"";position:absolute;inset:10px;border-radius:13px;border:1px solid #d9b45f88;pointer-events:none}
+.lux-to{display:flex;align-items:baseline;gap:10px;border-bottom:1px solid #e3cfae;padding-bottom:6px}
+.lux-to span{font-size:10px;letter-spacing:.25em;text-transform:uppercase;color:#a8822f;width:34px}
+.lux-to b{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-size:20px;color:#b80f28;font-weight:700}
+.lux-msg{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-size:15px;color:#5a3a2a;margin-top:2px}
+.lux-foot{margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
+.lux-foot img{width:70px}
+.lux-foot span{font-size:9.5px;color:#8a7466;text-align:right}
+.lux-hint{font-size:12px;color:#8a7466;margin:0}
+.lux-hint::before{content:"↻ ";color:#b80f28}
+/* neve leve no topo vermelho */
+body.xmas .redhero .snow{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+body.xmas .redhero .snow i{position:absolute;top:-10px;left:var(--x);width:var(--s);height:var(--s);border-radius:50%;background:#fff;opacity:.75;
+  animation:snowfall var(--t) linear var(--d) infinite;filter:blur(.3px)}
+@keyframes snowfall{to{transform:translate(18px,640px);opacity:.1}}
+body.xmas .redhero{background:
+   radial-gradient(40px 40px at 82% 70%,#ffd98a22,transparent 70%),radial-gradient(60px 60px at 10% 85%,#ffd98a1a,transparent 70%),
+   radial-gradient(130% 80% at 30% 0%,#d61f37 0%,#b80f28 50%,#8e0a1e 100%)}
+@media (prefers-reduced-motion: reduce){.lux-card,.foil,.lux-card .foil-text,body.xmas .redhero .snow i{animation:none}}
