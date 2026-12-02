@@ -239,7 +239,7 @@ body.xmas .deal .sum2 div{background:var(--green);color:#fff;border-radius:12px;
 body.xmas .deal .sum2 div+div{background:#fff4e0;color:#6b4a12;border:1px solid #f0d9ad}
 body.xmas .deal .sum2 span{font-size:11px;letter-spacing:.12em;text-transform:uppercase;opacity:.85}
 body.xmas .deal .sum2 b{font-size:14px;font-weight:600;line-height:1.3}
-.giftcard .gc-value small{font-size:11px;line-height:1.5;max-width:200px}
+.giftcard .gc-value small{font-size:11px;line-height:1.5;max-width:170px}
 
 /* fotos do Natal */
 body.xmas .feature{position:relative;margin:0;border-radius:22px;overflow:hidden;aspect-ratio:4/5;box-shadow:0 24px 44px -26px #2b1a14aa}
