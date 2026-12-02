@@ -454,3 +454,14 @@ body.xmas .pick-msg{min-height:0;margin:0}
 body.xmas .pick-msg:not(:empty){margin-top:16px}
 body.xmas .polas.varal .ou{z-index:6}
 body.xmas .varal + .pick-msg:empty + p{margin-top:8px}
+/* cortesia: moldura das fotos igual ao Cartão Presente (vermelho, seigaiha, filete dourado) */
+body.xmas .varal .pola{padding:11px 11px 0;border-radius:10px;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='20' viewBox='0 0 40 20'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.08' stroke-width='1'%3E%3Cpath d='M0 20a20 20 0 0 1 40 0M6 20a14 14 0 0 1 28 0M12 20a8 8 0 0 1 16 0M-20 10a20 20 0 0 1 40 0M-14 10a14 14 0 0 1 28 0M-8 10a8 8 0 0 1 16 0M20 10a20 20 0 0 1 40 0M26 10a14 14 0 0 1 28 0M32 10a8 8 0 0 1 16 0'/%3E%3C/g%3E%3C/svg%3E") 0 0/40px 20px,radial-gradient(120% 100% at 25% 0%,#e3263d 0%,#b80f28 48%,#7d0819 100%);
+  box-shadow:0 18px 30px -14px #5a0614aa,0 1px 0 #ffffff22 inset}
+body.xmas .varal .pola::before{content:"";position:absolute;inset:5px;border-radius:7px;border:1px solid transparent;pointer-events:none;
+  background:var(--gold-foil) border-box;-webkit-mask:linear-gradient(#000 0 0) padding-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:.85}
+body.xmas .varal .pola img{border-radius:4px;box-shadow:0 0 0 1px #e9cf8a99}
+body.xmas .varal .pola figcaption,body.xmas .varal .pola.picked figcaption{padding:11px 0 13px;
+  background:var(--gold-foil);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:foilmove 7s linear infinite}
+body.xmas .varal .pola.picked{box-shadow:0 0 0 3px #e2bd62,0 0 28px 6px #f3c96baa,0 18px 30px -14px #5a0614aa}
+body.xmas .polas.varal .ou{background:#fffaf3;color:var(--red)}
