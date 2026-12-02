@@ -41,7 +41,7 @@ function renderPaid(o){
   const base = location.origin + "/";
   const links = o.vales.map(v => ({ ...v, url: `${base}vale.html?t=${v.token}` }));
   const hold = links.find(v => v.usable_from && new Date(v.usable_from) > new Date());
-  waText = `Meu Cartão Presente de Natal Nashy:\n` + links.map(v => `${v.code}: ${v.url}`).join("\n");
+  waText = `Cartão Presente de Natal Nashy 🎁\n` + links.map(v => `${v.code}: ${v.url}`).join("\n");
   box.innerHTML = `
     <div class="stack" style="text-align:center;gap:10px">
       <h1 class="serif" style="font-size:34px;color:var(--green)">Pagamento confirmado!</h1>
@@ -55,7 +55,7 @@ function renderPaid(o){
     <a class="btn" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(waText)}">Enviar ${links.length > 1 ? "os links" : "o link"} no WhatsApp</a>
     <button class="btn ghost" type="button" id="cp">Copiar ${links.length > 1 ? "os links" : "o link"}</button>
     <ul class="list small">
-      <li><span>Guarde o link: é nele que fica o QR code e o saldo, que atualiza a cada uso.</span></li>
+      <li><span>Guarde o link: é nele que está o QR code do cartão.</span></li>
       <li><span>Vai presentear? Envie o link só para quem vai receber. Quem apresentar o código no caixa usa o saldo.</span></li>
       <li><span>Cada cartão tem R$ 250 para usar de uma vez, numa única conta, em tudo da comanda: rodízio, drinks, sobremesas e a taxa de serviço. Se a conta der menos, a diferença não fica guardada.</span></li>
     </ul>`;
