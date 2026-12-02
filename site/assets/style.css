@@ -409,7 +409,7 @@ body.xmas .redhero{padding-bottom:130px}
 
 /* fita: a da frente some ao virar; o verso tem a sua própria, na ponta direita */
 .lux-card .front .satin,.lux-card .front .bowlux{-webkit-backface-visibility:hidden;backface-visibility:hidden}
-.lux-card.flipped .front .satin{opacity:0;transition:opacity .2s .15s}
+.lux-card .front .satin{opacity:1;transition:opacity .18s .12s}.lux-card.flipped .front .satin{opacity:0;transition:none}.lux-card .back .back-satin{opacity:0;transition:none}.lux-card.flipped .back .back-satin{opacity:1;transition:opacity .18s .12s}
 .lux-card .back .back-satin{right:7%;width:22px}
 .lux-card .back .back-satin .bowlux{width:84px}
 .lux-card .back{padding-right:74px}
