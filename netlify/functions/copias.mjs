@@ -1,21 +1,6 @@
 // Lista e entrega as cópias automáticas. Só para a administradora logada no painel.
 import { getStore } from "@netlify/blobs";
-import { SB_URL, SB_PUB, secret, adminHeaders } from "../lib/copias-lib.mjs";
-
-async function isAdmin(req) {
-  const token = (req.headers.get("authorization") || "").replace(/^Bearer\s+/i, "");
-  if (!token) return false;
-  const u = await fetch(`${SB_URL}/auth/v1/user`, { headers: { apikey: SB_PUB, Authorization: `Bearer ${token}` } });
-  if (!u.ok) return false;
-  const { id } = await u.json();
-  const key = secret();
-  const p = await fetch(`${SB_URL}/rest/v1/profiles?user_id=eq.${encodeURIComponent(id)}&select=role`, {
-    headers: adminHeaders(key),
-  });
-  if (!p.ok) return false;
-  const rows = await p.json();
-  return rows[0]?.role === "admin";
-}
+import { isAdmin } from "../lib/copias-lib.mjs";
 
 export default async (req) => {
   try {

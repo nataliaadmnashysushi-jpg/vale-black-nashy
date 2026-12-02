@@ -66,6 +66,17 @@ Para testar antes do dia 07, mude o **Início das vendas** para hoje e volte par
 6. Em **Todos os pedidos**, cancele o pedido de teste.
 7. Volte o **Início das vendas** para 07/11.
 
+## Pagamento online (InfinitePay) · desde 02/12/2026
+
+- O cliente paga no Pix ou no cartão de crédito pelo checkout da InfinitePay (conta `$ayumi-lrv`).
+- O vale só é gerado depois que o servidor do site pergunta direto à InfinitePay (`payment_check`) e ela confirma o pagamento no valor do pedido. O aviso automático (webhook) da InfinitePay não tem assinatura, então sozinho ele não libera nada.
+- O mesmo pagamento nunca gera vale duas vezes nem serve para outro pedido. Pagamento em valor diferente, repetido ou em pedido cancelado vira alerta no painel.
+- Vale pago no cartão libera para uso depois da carência (padrão 24 h, ajustável no painel). No Pix, na hora.
+- Limites: até 4 por compra, até 8 por WhatsApp por dia, até 10 tentativas por WhatsApp por dia (ajustáveis no painel, menos as tentativas).
+- Variáveis na Netlify: `SUPABASE_SECRET_KEY` (obrigatória). Opcional e recomendada: `INFINITEPAY_API_KEY` (chave `inchk_...` criada no app da InfinitePay): com ela o link aceita um pagamento só, vence em 1 hora e os juros do parcelamento ficam com o cliente.
+- Banco: rodar `supabase/9-natal-pagamento-online.sql` uma vez.
+- Teste: Painel > Configurações > "Fazer compra de teste (R$ 1,00)".
+
 ## Se o site cair
 
 A unidade anota numa folha: código do vale, nome do cliente, valor, cortesia ou bônus, comanda, atendente e horário. Quando o site voltar, a Natália registra pelo painel.

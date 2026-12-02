@@ -45,6 +45,8 @@ function errMsg(e){
   const m = (e && (e.message || e.msg)) || String(e);
   const [key, extra] = m.split(":");
   if (key === "BONUS_BLOQUEADO") return m.slice(16);
+  if (key === "VALE_EM_LIBERACAO") return "Vale pago no cartão de crédito: libera para uso em " + m.slice(18) + ".";
+  if (key === "LIMITE_TELEFONE") return "Este WhatsApp já chegou ao limite de vales de hoje.";
   if (key === "ESGOTADO_HOJE" && Number(extra) > 0) return "Não temos vales suficientes neste lote para essa quantidade. Diminua a quantidade.";
   if (ERRORS[key]) return ERRORS[key];
   if (/Failed to fetch|NetworkError/i.test(m)) return "Sem conexão. Confira a internet e tente de novo.";

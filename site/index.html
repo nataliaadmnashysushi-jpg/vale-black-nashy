@@ -3,139 +3,115 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Vale Black Nashy · Pague R$ 200, leve R$ 250</title>
-<meta name="description" content="Compre um vale de R$ 200 no Nashy Sushi e ganhe uma cortesia e R$ 50 de bônus para a próxima visita.">
-<meta property="og:title" content="Vale Black Nashy · Pague R$ 200, leve R$ 250">
-<meta property="og:description" content="+ um drink ou uma sobremesa por nossa conta. Use em qualquer uma das 4 unidades.">
+<title>Cartão Presente de Natal Nashy · Pague R$ 200, presenteie R$ 250</title>
+<meta name="description" content="Cartão Presente de Natal do Nashy Sushi: pague R$ 200 e presenteie R$ 250 em rodízio, drinks e sobremesas, mais 1 drink ou 1 sobremesa por nossa conta. Pix ou cartão de crédito.">
+<meta property="og:title" content="Cartão Presente de Natal Nashy · Pague R$ 200, presenteie R$ 250">
+<meta property="og:description" content="+ 1 drink ou 1 sobremesa por nossa conta. Vale 12 meses nas 4 unidades. Pix ou cartão de crédito.">
 <meta property="og:image" content="https://vale-black-nashy.netlify.app/assets/img/mesa.jpg">
 <meta property="og:url" content="https://vale-black-nashy.netlify.app/">
 <meta property="og:type" content="website">
+<meta name="theme-color" content="#0a1912">
 <link rel="icon" href="assets/img/logo.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap">
 <link rel="stylesheet" href="assets/style.css">
 </head>
-<body>
+<body class="natal">
 
 <main id="venda" class="view">
   <section class="hero">
+    <div class="stars" aria-hidden="true"></div>
     <img class="brand" src="assets/img/logo.jpg" alt="Nashy Sushi">
-    <span class="eyebrow">Black November · até <span id="endDate">27/11</span></span>
-    <h1>Pague R$ 200,<br><span>leve R$ 250</span></h1>
-    <p style="font-size:18px;font-weight:400">+ um drink ou uma sobremesa <span class="gold">por nossa conta</span></p>
-    <p class="muted">São R$ 200 de vale para usar com a sua cortesia e mais R$ 50 de bônus para usar em outra visita.</p>
+    <span class="ribbon">Cartão Presente de Natal</span>
+    <h1>Pague R$ 200,<br><span>presenteie R$ 250</span></h1>
+    <p style="font-size:18px;font-weight:400">+ 1 drink ou 1 sobremesa <span class="gold">por nossa conta</span></p>
+    <p class="muted">O presente de Natal que vira rodízio, drinks e sobremesas no Nashy. São R$ 200 para usar com a cortesia e mais R$ 50 de bônus para outra visita, em qualquer uma das 4 unidades, por 12 meses.</p>
+    <div class="paybadges"><span>Pix</span><span>Cartão de crédito</span><span>Vale na hora</span></div>
   </section>
   <img class="photo" src="assets/img/mesa.jpg" alt="Mesa do Nashy com sushis, pratos quentes e drinks" width="1200" height="800">
 
   <div class="offer">
-    <div class="card"><div class="v">R$ 200</div><div class="muted tiny">vale + cortesia</div></div>
+    <div class="card"><div class="v">R$ 200</div><div class="muted tiny">vale + 1 drink ou 1 sobremesa</div></div>
     <div class="plus">+</div>
     <div class="card"><div class="v red">R$ 50</div><div class="muted tiny">bônus em outra visita</div></div>
   </div>
 
   <div class="card stack" id="lotCard" style="gap:8px">
-    <span class="muted tiny" id="lotNote">Os vales são vendidos em lotes limitados.</span>
+    <span class="muted tiny" id="lotNote">Os cartões presente são vendidos em lotes diários limitados.</span>
   </div>
 
-  <button class="btn" type="button" data-go="cadastro">Garantir meu vale</button>
+  <button class="btn" type="button" data-go="cadastro">Comprar meu Cartão Presente</button>
 
-  <section class="stack">
+  <section class="giftbox stack">
     <span class="eyebrow">Como funciona</span>
     <ul class="list">
-      <li><span>O vale funciona como dinheiro: use no que quiser da sua comanda, como rodízio, drinks e sobremesas.</span></li>
-      <li><span>O vale vem com uma cortesia: qualquer drink ou sobremesa do nosso cardápio. Peça a cortesia na mesma conta em que usar o vale.</span></li>
+      <li><span>Pague no Pix ou no cartão de crédito, na página segura da InfinitePay.</span></li>
+      <li><span>Pagou, recebeu: o Cartão Presente aparece na sua tela na hora, com o link para enviar a quem você vai presentear.</span></li>
+      <li><span>Funciona como dinheiro: use no que quiser da comanda, como rodízio, drinks e sobremesas.</span></li>
+      <li><span>Na mesma conta em que usar o vale, peça a cortesia: 1 drink ou 1 sobremesa do cardápio.</span></li>
       <li><span>Os R$ 50 de bônus ficam para outra visita, numa mesa de rodízio, de segunda a quinta, exceto feriados.</span></li>
-      <li><span>Use em qualquer uma das 4 unidades, só para consumo no restaurante: Savassi, Lourdes, São Pedro ou Contagem.</span></li>
-      <li><span>Depois do Pix, o vale chega no seu WhatsApp em até 1 dia útil. Ele só pode ser usado no restaurante depois que chegar.</span></li>
+      <li><span>Vale em qualquer uma das 4 unidades: Savassi, Lourdes, São Pedro ou Contagem.</span></li>
     </ul>
   </section>
 
   <section class="stack">
-    <span class="eyebrow">Cortesia: escolha 1 do cardápio</span>
+    <span class="eyebrow">Cortesia: 1 drink ou 1 sobremesa</span>
     <div class="duo">
-      <figure><img src="assets/img/drink.jpg" alt="Drink vermelho com morangos" loading="lazy"><figcaption>Um drink</figcaption></figure>
-      <figure><img src="assets/img/sobremesa.jpg" alt="Petit gâteau com sorvete" loading="lazy"><figcaption>ou uma sobremesa</figcaption></figure>
+      <figure><img src="assets/img/drink.jpg" alt="Drink vermelho com morangos" loading="lazy"><figcaption>1 drink</figcaption></figure>
+      <figure><img src="assets/img/sobremesa.jpg" alt="Petit gâteau com sorvete" loading="lazy"><figcaption>ou 1 sobremesa</figcaption></figure>
     </div>
     <p class="muted small">Qualquer drink ou sobremesa do nosso cardápio, por nossa conta.</p>
   </section>
 
   <section>
     <span class="eyebrow">Regras</span>
-    <details open><summary>Validade</summary><p>O vale, a cortesia e o bônus vencem na mesma data: 12 meses depois da confirmação do seu Pix. A data aparece no seu vale. Como o bônus é para a visita seguinte, use o vale com antecedência para aproveitar o bônus dentro da validade.</p></details>
-    <details><summary>Bônus em outra visita</summary><p>O bônus de R$ 50 vale como dinheiro numa mesa de rodízio, de segunda a quinta, exceto feriados. O bônus é para a sua próxima visita: ele libera depois que você usar o vale, a partir do dia seguinte. No dia em que usar o bônus, o saldo do vale fica para outra visita. O bônus é usado de uma vez só: se a conta der menos de R$ 50, a diferença não fica guardada.</p></details>
+    <details open><summary>Validade</summary><p>O vale, a cortesia e o bônus vencem na mesma data: 12 meses depois da compra. A data aparece no Cartão Presente. Como o bônus é para a visita seguinte, use o vale com antecedência para aproveitar o bônus dentro da validade.</p></details>
+    <details><summary>Pagamento</summary><p>Pix ou cartão de crédito, na página segura da InfinitePay. No Pix, o Cartão Presente já pode ser usado assim que aparece na tela. <span class="holdtxt">No cartão de crédito, ele libera para uso no restaurante 24 horas depois da compra.</span> As condições de parcelamento aparecem na tela de pagamento antes de você confirmar.</p></details>
+    <details><summary>Quando recebo</summary><p>Na hora. Assim que o pagamento é aprovado, o Cartão Presente aparece na sua tela, com o link para guardar ou enviar no WhatsApp. Se fechar a página antes, fale com a gente no WhatsApp que reenviamos.</p></details>
+    <details><summary>Para dar de presente</summary><p>O Cartão Presente funciona como dinheiro: quem apresentar o código ou o QR code no caixa usa o vale, a cortesia e o bônus. Envie o link só para quem vai receber o presente. O Nashy não se responsabiliza por vales usados por outras pessoas com o código compartilhado.</p></details>
+    <details><summary>Bônus em outra visita</summary><p>O bônus de R$ 50 vale como dinheiro numa mesa de rodízio, de segunda a quinta, exceto feriados. Ele libera depois que o vale for usado, a partir do dia seguinte. No dia em que usar o bônus, o saldo do vale fica para outra visita. O bônus é usado de uma vez só: se a conta der menos de R$ 50, a diferença não fica guardada.</p></details>
     <details><summary>Mais de um bônus na mesma mesa</summary><p>Cada bônus precisa de um rodízio na comanda. Dois bônus na mesma mesa só com dois ou mais rodízios.</p></details>
-    <details><summary>Saldo</summary><p>Se a conta der menos que o vale, o saldo fica guardado no mesmo vale para a próxima visita, dentro da validade. O vale não dá troco e não é trocado por dinheiro.</p></details>
-    <details><summary>Quantos vales posso comprar</summary><p>Até 4 vales por compra. Cada vale tem o seu código, a sua cortesia e o seu bônus.</p></details>
-    <details><summary>Quando recebo o vale</summary><p>Depois que confirmamos o seu Pix, você recebe o vale no WhatsApp em até 1 dia útil. Pedidos feitos na sexta, no sábado ou no domingo são confirmados até segunda. O vale só pode ser usado no restaurante depois que chegar no seu WhatsApp.</p></details>
-    <details><summary>Pode dar de presente</summary><p>Sim. O vale funciona como dinheiro: quem apresentar o código ou o QR code no caixa pode usar o vale, a cortesia e o bônus. Por isso, guarde o seu link e não compartilhe o código com quem não vai usar. O Nashy não se responsabiliza por vales usados por outras pessoas com o código compartilhado.</p></details>
+    <details><summary>Saldo</summary><p>Se a conta der menos que o vale, o saldo fica guardado no mesmo Cartão Presente para a próxima visita, dentro da validade. O vale não dá troco e não é trocado por dinheiro.</p></details>
+    <details><summary>Quantos posso comprar</summary><p>Até 4 por compra. Cada um tem o seu código, a sua cortesia e o seu bônus, e pode ir para uma pessoa diferente.</p></details>
     <details><summary>Promoções</summary><p>O vale e a cortesia podem ser usados na mesma mesa de quem está com o desconto de aniversário. O bônus de R$ 50 não vale junto com o desconto de aniversário. O vale, a cortesia e o bônus não valem junto com outras promoções.</p></details>
-    <details><summary>Dias de uso</summary><p>O vale e a cortesia podem ser usados todos os dias. O bônus de R$ 50 só de segunda a quinta, exceto feriados.</p></details>
-    <details><summary>Onde usar</summary><p>Só para consumo dentro das unidades. O vale e o bônus não valem para delivery nem para retirada.</p></details>
-    <details><summary>Não é reserva</summary><p>O vale não garante mesa. Reservas só na Savassi, para grupos de 6 ou mais.</p></details>
+    <details><summary>Onde usar</summary><p>Só para consumo dentro das unidades. Não vale para delivery nem para retirada.</p></details>
+    <details><summary>Não é reserva</summary><p>O Cartão Presente não garante mesa. Reservas só na Savassi, para grupos de 6 ou mais.</p></details>
   </section>
 
-  <button class="btn" type="button" data-go="cadastro">Garantir meu vale</button>
+  <button class="btn" type="button" data-go="cadastro">Comprar meu Cartão Presente</button>
 </main>
 
 <main id="cadastro" class="view" hidden>
   <div class="stack" id="formStep">
     <button type="button" class="muted small" data-go="venda" style="background:none;border:0;text-align:left;padding:0;color:var(--muted)">← Voltar</button>
     <h2>Seus dados</h2>
-    <p class="muted">Usamos esses dados para enviar o seu vale no WhatsApp.</p>
+    <p class="muted">É no seu nome que o Cartão Presente fica registrado. Depois do pagamento você recebe o link para enviar a quem vai presentear.</p>
     <form id="signup" class="stack" novalidate>
-      <div class="field"><label for="f-nome">Nome completo</label><input id="f-nome" required autocomplete="name"></div>
-      <div class="field"><label for="f-tel">WhatsApp com DDD</label><input id="f-tel" required inputmode="tel" autocomplete="tel" placeholder="(31) 98765-4321"></div>
-      <div class="field"><label for="f-nasc">Aniversário (dia e mês)</label><input id="f-nasc" required inputmode="numeric" placeholder="dd/mm" maxlength="5"></div>
-      <div class="field"><label for="f-unid">Unidade preferida <span class="muted tiny">(o vale vale em todas)</span></label>
+      <div class="field"><label for="f-nome">Nome completo</label><input id="f-nome" required autocomplete="name" maxlength="120"></div>
+      <div class="field"><label for="f-tel">WhatsApp com DDD</label><input id="f-tel" required inputmode="tel" autocomplete="tel" placeholder="(31) 98765-4321" maxlength="20"></div>
+      <div class="field"><label for="f-nasc">Seu aniversário (dia e mês)</label><input id="f-nasc" required inputmode="numeric" placeholder="dd/mm" maxlength="5"></div>
+      <div class="field"><label for="f-unid">Unidade preferida <span class="muted tiny">(o cartão vale em todas)</span></label>
         <select id="f-unid"><option>Savassi</option><option>Lourdes</option><option>São Pedro</option><option>Contagem</option></select></div>
       <div class="card qty">
-        <span>Quantidade de vales<br><span class="muted tiny">até 4 por compra</span></span>
-        <div><button type="button" id="qMinus" aria-label="Menos um vale">−</button><b class="num" id="qVal" style="font-size:20px">1</b><button type="button" id="qPlus" aria-label="Mais um vale">+</button></div>
+        <span>Quantidade<br><span class="muted tiny">até 4 por compra</span></span>
+        <div><button type="button" id="qMinus" aria-label="Menos um">−</button><b class="num" id="qVal" style="font-size:20px">1</b><button type="button" id="qPlus" aria-label="Mais um">+</button></div>
       </div>
-      <label class="check"><input type="checkbox" id="f-lgpd"><span>Li as regras e aceito que o Nashy use meus dados para enviar e controlar o vale.</span></label>
+      <label class="check"><input type="checkbox" id="f-lgpd"><span>Li as regras e aceito que o Nashy use meus dados para enviar e controlar o Cartão Presente.</span></label>
       <label class="check"><input type="checkbox" id="f-news"><span>Quero receber novidades e ofertas do Nashy no WhatsApp.</span></label>
       <p class="err" id="formErr" hidden></p>
-      <button class="btn" type="submit" id="goPix">Continuar para o Pix · <span class="num" id="qTotal">R$ 200,00</span></button>
-      <p class="muted tiny">Seus dados são usados só para o vale e, se você marcar, para novidades do Nashy. Para pedir a exclusão, fale com a gente no WhatsApp.</p>
+      <button class="btn" type="submit" id="goPay">Ir para o pagamento · <span class="num" id="qTotal">R$ 200,00</span></button>
+      <p class="secure"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Pix ou cartão de crédito na página segura da InfinitePay</p>
+      <p class="muted tiny">Seus dados são usados só para o Cartão Presente e, se você marcar, para novidades do Nashy. Para pedir a exclusão, fale com a gente no WhatsApp.</p>
       <p class="muted tiny">Desistência da compra em até 7 dias após a compra, com o vale sem uso, pelo nosso WhatsApp.</p>
     </form>
-  </div>
-
-  <div class="stack" id="pixStep" hidden>
-    <span class="eyebrow">Pedido <span id="orderNo"></span> reservado</span>
-    <h2>Agora é só pagar o Pix</h2>
-    <p class="gold small" id="pixNote"></p>
-    <div class="card stack">
-      <div class="row"><span class="muted">Valor do Pix</span><b class="num" id="pixTotal" style="font-size:20px;font-weight:600"></b></div>
-      <button class="btn pixmain" type="button" id="copyPix">Copiar código Pix</button>
-      <p class="small" style="margin:0;text-align:center">No app do seu banco, escolha <b>Pix copia e cola</b> e cole o código. O valor já vem preenchido.</p>
-      <span class="muted tiny" style="text-align:center">Pagando pelo computador? Leia o QR code com o celular:</span>
-      <div class="qrbox" id="pixQr" aria-label="QR code do Pix"></div>
-      <details class="pixalt"><summary class="muted tiny">Prefere pagar pela chave Pix?</summary>
-        <div class="stack" style="margin-top:8px">
-          <div class="pixkey"><code id="pixKey"></code><button class="btn sm ghost" type="button" id="copyKey">Copiar</button></div>
-          <span class="muted tiny">Pela chave, digite o valor exato: <b id="pixTotal2"></b>.</span>
-        </div>
-      </details>
-      <span class="muted tiny" id="pixName"></span>
-    </div>
-    <ol class="steps">
-      <li><span>Faça o Pix no app do seu banco, no valor exato.</span></li>
-      <li><span>Envie o comprovante no nosso WhatsApp pelo botão abaixo.</span></li>
-      <li><span>Em até 1 dia útil você recebe o seu vale no WhatsApp.</span></li>
-    </ol>
-    <a class="btn" id="waBtn" target="_blank" rel="noopener">Enviar comprovante no WhatsApp</a>
-    <p class="small" style="text-align:center;margin:0"><b style="font-weight:500">Vai usar hoje?</b> O vale só vale depois que chegar no seu WhatsApp. Envie o comprovante e aguarde a confirmação antes de ir ao restaurante.</p>
-    <p class="muted tiny" style="text-align:center">Se não recebermos o comprovante em até 24 horas, o pedido pode ser cancelado.</p>
   </div>
 </main>
 
 <script src="assets/vendor/supabase-2.117.3.js"></script>
-<script src="assets/vendor/qrcode-1.0.0.min.js"></script>
 <script src="assets/config.js"></script>
 <script src="assets/common.js"></script>
 <script>
-let status = null, qty = 1;
+let status = null, qty = 1, value = 200;
 function show(id){ document.querySelectorAll("main").forEach(m => m.hidden = m.id !== id); window.scrollTo(0,0); }
 document.addEventListener("click", e => { const b = e.target.closest("[data-go]"); if (!b) return;
   if (b.dataset.go === "cadastro" && status && !status.open) { toast(closedMsg()); return; }
@@ -143,21 +119,32 @@ document.addEventListener("click", e => { const b = e.target.closest("[data-go]"
 
 function closedMsg(){
   if (status.before) return `As vendas abrem em ${brDate(status.start)}.`;
-  if (status.after) return "As vendas do Vale Black terminaram.";
-  return "Este lote esgotou. Acompanhe o Instagram do Nashy para o próximo.";
+  if (status.after) return "As vendas do Cartão Presente de Natal terminaram.";
+  return "O lote de hoje esgotou. Amanhã abre um novo lote.";
 }
 async function loadStatus(){
   try {
     status = await rpc("sales_status");
-    $("#endDate").textContent = brDate(status.end).slice(0,5);
-    if (!status.open) { $("#lotNote").textContent = closedMsg(); document.querySelectorAll('[data-go="cadastro"]').forEach(b => b.textContent = status.after ? "Vendas encerradas" : (status.before ? "Vendas abrem em breve" : "Lote esgotado")); }
+    value = Number(status.vale_value) || 200; setQty(qty);
+    const h = Number(status.card_hold_hours) || 0;
+    document.querySelectorAll(".holdtxt").forEach(el => el.textContent = h > 0
+      ? `No cartão de crédito, ele libera para uso no restaurante ${h} horas depois da compra.` : "No cartão de crédito também.");
+    if (status.open) $("#lotNote").textContent = `Vendas até ${brDate(status.end)}. Lote de hoje limitado.`;
+    else { $("#lotNote").textContent = closedMsg(); document.querySelectorAll('[data-go="cadastro"]').forEach(b => b.textContent = status.after ? "Vendas encerradas" : (status.before ? "Vendas abrem em breve" : "Lote de hoje esgotado")); }
   } catch(e) {}
 }
 
-function setQty(n){ qty = Math.max(1, Math.min(4, n)); $("#qVal").textContent = qty; $("#qTotal").textContent = fmt(200*qty); }
+function setQty(n){ qty = Math.max(1, Math.min(4, n)); $("#qVal").textContent = qty; $("#qTotal").textContent = fmt(value*qty); }
 $("#qMinus").onclick = () => setQty(qty-1); $("#qPlus").onclick = () => setQty(qty+1);
 $("#f-nasc").addEventListener("input", e => { let d=e.target.value.replace(/\D/g,"").slice(0,4); e.target.value = d.length>2 ? d.slice(0,2)+"/"+d.slice(2) : d; });
 
+const PAY_ERRORS = {
+  LIMITE_TELEFONE: "Este WhatsApp já chegou ao limite de cartões de hoje. Fale com a gente no WhatsApp para comprar mais.",
+  MUITAS_TENTATIVAS: "Muitas tentativas com este WhatsApp hoje. Fale com a gente no WhatsApp.",
+  ANIVERSARIO_INVALIDO: "Escreva o aniversário no formato dd/mm, por exemplo 25/03.",
+  FALHA_PAGAMENTO: "Não conseguimos abrir a página de pagamento agora. Tente de novo em instantes.",
+  FALHA_BANCO: "Algo deu errado do nosso lado. Tente de novo em instantes.",
+};
 $("#signup").addEventListener("submit", async e => {
   e.preventDefault();
   const err = $("#formErr"); err.hidden = true;
@@ -168,30 +155,21 @@ $("#signup").addEventListener("submit", async e => {
   const [dd, mm] = nasc.split("/").map(Number);
   if (!/^\d{2}\/\d{2}$/.test(nasc) || dd < 1 || dd > 31 || mm < 1 || mm > 12) return fail("Escreva o aniversário no formato dd/mm, por exemplo 25/03.");
   if (!$("#f-lgpd").checked) return fail("Para continuar, aceite as regras e o uso dos dados.");
-  const pre = status || await rpc("sales_status").catch(() => null);
-  if (pre && !pre.pix_key) return fail("O pagamento por Pix está sendo configurado. Tente de novo em alguns minutos ou fale com a gente no WhatsApp.");
-  const btn = $("#goPix"); btn.disabled = true;
+  const btn = $("#goPay"); btn.disabled = true; const label = btn.innerHTML; btn.textContent = "Abrindo o pagamento…";
   try {
-    const r = await rpc("create_order", { p_nome:nome, p_tel:tel, p_aniv:nasc, p_unid:$("#f-unid").value, p_qty:qty, p_optin:$("#f-news").checked, p_lgpd:true });
-    const s = status || await rpc("sales_status");
-    const txid = "NSHPED" + r.id;
-    const payload = pixPayload({ key:s.pix_key, name:s.pix_name, city:s.pix_city, amount:r.total, txid });
-    $("#orderNo").textContent = "#" + r.id;
-    $("#pixTotal").textContent = fmt(r.total);
-    $("#pixKey").textContent = s.pix_key;
-    $("#pixName").textContent = "No seu banco aparece: " + s.pix_name + ". É a razão social do Nashy, pode pagar tranquilo.";
-    $("#copyPix").onclick = () => copyText(payload, "Código copiado! Agora cole no app do banco, em Pix copia e cola.");
-    $("#pixTotal2").textContent = $("#pixTotal").textContent;
-    $("#copyKey").onclick = () => copyText(s.pix_key);
-    $("#pixQr").innerHTML = ""; new QRCode($("#pixQr"), { text: payload, width: 180, height: 180, correctLevel: QRCode.CorrectLevel.M });
-    const q = r.qty || qty;
-    if (r.existente) $("#pixNote").textContent = `Você já tinha o pedido #${r.id}, de ${q} vale(s), aguardando o Pix. É só pagar este Pix.`;
-    const msg = `Olá! Segue o comprovante do Pix do Vale Black Nashy.\nPedido #${r.id} · ${nome} · ${q} vale(s) · ${fmt(r.total)}`;
-    $("#waBtn").href = `https://wa.me/${s.whatsapp}?text=${encodeURIComponent(msg)}`;
-    $("#formStep").hidden = true; $("#pixStep").hidden = false; window.scrollTo(0,0);
-  } catch(ex) { fail(errMsg(ex)); loadStatus(); }
-  finally { btn.disabled = false; }
+    const r = await fetch("/.netlify/functions/pagar", { method:"POST", headers:{ "Content-Type":"application/json" },
+      body: JSON.stringify({ nome, tel, aniv:nasc, unid:$("#f-unid").value, qty, optin:$("#f-news").checked, lgpd:true }) });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok || !d.url) {
+      const [key, extra] = String(d.erro || "").split(":");
+      if (key === "LIMITE_TELEFONE" && Number(extra) > 0) throw new Error(`Por este WhatsApp ainda dá para comprar ${extra} hoje. Diminua a quantidade.`);
+      throw new Error(PAY_ERRORS[key] || errMsg({ message: d.erro || "Sem conexão" }));
+    }
+    try { localStorage.setItem("nashy_pedido", JSON.stringify({ p:d.id, k:d.k, t:Date.now() })); } catch {}
+    location.href = d.url;
+  } catch(ex) { fail(ex.message); loadStatus(); btn.disabled = false; btn.innerHTML = label; }
 });
+window.addEventListener("pageshow", ev => { if (ev.persisted) { const b = $("#goPay"); b.disabled = false; b.innerHTML = `Ir para o pagamento · <span class="num" id="qTotal">${fmt(value*qty)}</span>`; } });
 
 setQty(1); loadStatus();
 </script>
