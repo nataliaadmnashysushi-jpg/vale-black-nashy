@@ -47,6 +47,22 @@
 <script src="assets/config.js"></script>
 <script src="assets/common.js"></script>
 <script>
+function testPhoneFromBrowser(){
+  const raw = location.hash;
+  if (raw.startsWith("#whatsapp-teste=")) {
+    const tel = raw.slice("#whatsapp-teste=".length);
+    history.replaceState(history.state, "", location.pathname + location.search);
+    if (/^[1-9]\d9\d{8}$/.test(tel)) {
+      try { sessionStorage.setItem("nashy_test_tel", tel); } catch {}
+      return tel;
+    }
+  }
+  try {
+    const tel = sessionStorage.getItem("nashy_test_tel") || "";
+    return /^[1-9]\d9\d{8}$/.test(tel) ? tel : "";
+  } catch { return ""; }
+}
+const testPhonePrefill = testPhoneFromBrowser();
 const S = { tab:"pend", orders:[], vouchers:[], uses:[], settings:null };
 const dt = iso => new Date(iso).toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"});
 const dtY = iso => new Date(iso).toLocaleString("pt-BR",{timeZone:"America/Sao_Paulo",day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"});
@@ -184,11 +200,13 @@ function render(){
       <section class="stack" style="max-width:520px;margin-top:28px"><span class="eyebrow">Pagamento online (InfinitePay)</span>
         <div id="saude" class="muted small">Carregando…</div>
         <p class="muted small">Compra de teste: abre o pagamento real de R$ 1,00 e gera um vale de teste de R$ 1,00. Use para conferir o Pix e o cartão de ponta a ponta. Depois, cancele o pedido de teste e faça o estorno no app da InfinitePay se quiser.</p>
+        <div class="field"><label for="test-tel">WhatsApp para receber o código</label><input id="test-tel" type="tel" inputmode="tel" autocomplete="off" placeholder="DDD + número" maxlength="20" aria-describedby="test-tel-help"><small class="muted tiny" id="test-tel-help">Use um número ao qual você tem acesso. Ele não altera o checkout dos clientes.</small></div>
         <button class="btn sm" type="button" id="testbuy" style="align-self:flex-start">Fazer compra de teste (R$ 1,00)</button></section>
       <section class="stack" style="max-width:520px;margin-top:28px"><span class="eyebrow">Cópias automáticas</span>
         <p class="muted small">Todo dia, às 5h, o sistema guarda sozinho uma cópia de todos os pedidos, vales e usos, fora do banco principal. As cópias ficam guardadas por 6 meses.</p>
         <div id="copias" class="muted small">Carregando…</div></section>`;
     loadCopias(); loadSaude();
+    $("#test-tel").value = testPhonePrefill;
     $("#testbuy").onclick = testBuy;
     $("#cfg").addEventListener("submit", async e => { e.preventDefault();
       const { error } = await sb.from("settings").update({ campanha:$("#s-camp").value, card_hold_hours:Math.max(0,+$("#s-hold").value||0), max_vales_tel_dia:Math.max(1,+$("#s-maxtel").value||8), daily_limit:+$("#s-limit").value, sales_start:$("#s-start").value, sales_end:$("#s-end").value,
@@ -354,9 +372,12 @@ async function loadSaude(){
   } catch { box.textContent = "Não foi possível conferir agora."; }
 }
 async function testBuy(){
+  const phone = $("#test-tel");
+  const tel = phone.value.replace(/\D/g, "").replace(/^55(?=\d{11}$)/, "");
+  if (!/^[1-9]\d9\d{8}$/.test(tel)) { toast("Informe um celular válido com DDD."); phone.focus(); return; }
   const b = $("#testbuy"); b.disabled = true; b.textContent = "Abrindo…";
   try {
-    const r = await authFetch("/.netlify/functions/pagar", { method:"POST", body: JSON.stringify({ teste:true, nome:"Teste Painel Nashy", tel:"31900000000", aniv:"01/01", unid:"Savassi", qty:1, lgpd:true }) });
+    const r = await authFetch("/.netlify/functions/pagar", { method:"POST", body: JSON.stringify({ teste:true, nome:"Teste Painel Nashy", tel, aniv:"01/01", unid:"Savassi", qty:1, lgpd:true }) });
     const d = await r.json().catch(() => ({}));
     if (!r.ok || !d.url) throw new Error(d.erro || ("Erro " + r.status));
     try { localStorage.setItem("nashy_pedido", JSON.stringify({ p:d.id, k:d.k, t:Date.now() })); } catch {}
